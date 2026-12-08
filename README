@@ -1,0 +1,26 @@
+*** Description ***
+
+seek-h262 is a MPEG decoder.
+
+*** Copyright ***
+
+This software may be distributed and/or modified under the terms of the GNU
+General Public License as published by the Free Software Foundation, either
+version 3 of the License, or (at your option) any later version.
+You should have received a copy of the GNU General Public License (see COPYING)
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+*** Portability ***
+
+The decoder itself (as found in the `262' subdirectory of this distribution)
+should be fairly portable.  Some assumptions are made though:
+o an ANSI compliant compiler is available
+o the endianness is either big, either little
+o "char" is 8 bits, "short" is 16, "int" 32 and "long" is 32 or 64
+o right shift is signed
+The test programs (those sources in `src' subdirectory) require more than the
+above to compile.
+
+*** Authors ***
+
+Ciprian Niculescu

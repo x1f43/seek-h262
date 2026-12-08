@@ -1,0 +1,2313 @@
+/*
+ * h262.h.in
+ * Copyright (C) 2003, 2004, 2005, 2006, 2007, 2008  Ciprian Niculescu
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation; either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+#ifndef __SEEK_H262_H__
+#define __SEEK_H262_H__
+
+#define __Berkeley_FUCK_UP__		1
+
+#define __ENABLE_X00000100___HACK_0__   1
+#define __ENABLE_X00000100___HACK_1__   1
+#define __ENABLE_X00000100___HACK_2__   0
+#define __ENABLE_X000001AF___HACK_0__	1
+#define __ENABLE_X000001AF___HACK_3__	1
+#define __ENABLE_X000001AF___HACK_x__	1
+#define __ENABLE_X000001B2___HACK_0__	1
+#define __ENABLE_X000001B3___HACK_0__	1
+#define __ENABLE_X000001B3___HACK_1__	1
+#define __ENABLE_X000001B5___HACK_0__	1
+#define __ENABLE_X000001B5_1_HACK_0__	1
+#define __ENABLE_X000001B5_1_HACK_1__	1
+#define __ENABLE_X000001B5_1_HACK_2__	1
+#define __ENABLE_X000001B5_2_HACK_0__	1
+#define __ENABLE_X000001B5_2_HACK_1__	1
+#define __ENABLE_X000001B5_3_HACK_0__	1
+#define __ENABLE_X000001B5_3_HACK_1__	1
+#define __ENABLE_X000001B5_5_HACK_0__	1
+#define __ENABLE_X000001B5_5_HACK_1__   1
+#define __ENABLE_X000001B5_7_HACK_0__	1
+#define __ENABLE_X000001B5_7_HACK_1__	1
+#define __ENABLE_X000001B5_8_HACK_0__	1
+#define __ENABLE_X000001B5_8_HACK_1__   1
+#define __ENABLE_X000001B5_9_HACK_0__	1
+#define __ENABLE_X000001B5_9_HACK_1__   1
+#define __ENABLE_X000001B5_A_HACK_0__	1
+#define __ENABLE_X000001B5_A_HACK_1__   1
+#define __ENABLE_X000001B8___HACK_0__	1
+#define __ENABLE_X000001BA___HACK_1__	1
+#define __ENABLE_X000001BB___HACK_1__	1
+#define __ENABLE_X000001BB___HACK_2__	1
+#define __ENABLE_X000001BC___HACK_1__	1
+#define __ENABLE_X000001BC___HACK_2__	1
+#define __ENABLE_X000001BC___HACK_3__	1
+#define __ENABLE_X000001BC___HACK_4__	1
+#define __ENABLE_X000001FF___HACK_0__	1
+#define __ENABLE_X000001FF___HACK_1__	1
+#define __ENABLE_X000001FF___HACK_2__	1
+#define __ENABLE_X000001S1___HACK_3__	1
+#define __ENABLE_X000001S1___HACK_4__	1
+#define __ENABLE_X000001S1___HACK_5__	1
+#define __ENABLE_X000001S1___HACK_6__	1
+#define __ENABLE_X000001S1___HACK_7__	1
+#define __ENABLE_X000001S1___HACK_8__	1
+#define __ENABLE_X000001S1___HACK_9__	1
+
+#define __ENABLE_BLOCK_META_DATA__	1
+
+#if !defined __SHORT_ENDED_ARITHMETIC__
+# define __SHORT_ENDED_ARITHMETIC__	1
+#endif				/* __SHORT_ENDED_ARITHMETIC__ */
+
+#define __SEEK_H262_ALIGN_IDCT_BLOCK__	1
+
+/*
+ * maximum supported data alignment as determined at configure time
+ */
+#define __SEEK_H262_ATTRIBUTE_ALIGNED_MAX__ \
+    @ATTRIBUTE_ALIGNED_MAX@
+
+/*
+ * 11172 video attribute mask definitions
+ */
+#define SEEK_H262_11172_VIDEO_______MACROBLOCK_MASK \
+					(1L << 0x00)
+#define SEEK_H262_11172_VIDEO_______SKIPPED_MACROBLOCKS_X10_MASK \
+					(1L << 0x01)
+#define SEEK_H262_11172_VIDEO_______SKIPPED_MACROBLOCKS_X18_MASK \
+					(1L << 0x02)
+
+/*
+ * 13818 video attribute mask definitions
+ */
+#define SEEK_H262_13818_VIDEO_FIELD_MACROBLOCK_MASK \
+					(1L << 0x00)
+#define SEEK_H262_13818_VIDEO_FIELD_SKIPPED_MACROBLOCKS_X10_MASK \
+					(1L << 0x01)
+#define SEEK_H262_13818_VIDEO_FIELD_SKIPPED_MACROBLOCKS_X18_MASK \
+					(1L << 0x02)
+#define SEEK_H262_13818_VIDEO_FRAME_MACROBLOCK_MASK \
+					(1L << 0x03)
+#define SEEK_H262_13818_VIDEO_FRAME_SKIPPED_MACROBLOCKS_X10_MASK \
+					(1L << 0x04)
+#define SEEK_H262_13818_VIDEO_FRAME_SKIPPED_MACROBLOCKS_X18_MASK \
+					(1L << 0x05)
+
+/*
+ * Berkeley video motion attribute mask definitions
+ */
+#if __Berkeley_FUCK_UP__ == 1
+# define SEEK_H262_VIDEO_BLOCK_0_0_1_MASK \
+					(1L << 0x00)
+# define SEEK_H262_VIDEO_BLOCK_0_1_1_MASK \
+					(1L << 0x02)
+# define SEEK_H262_VIDEO_BLOCK_0_2_1_MASK \
+					(1L << 0x04)
+# define SEEK_H262_VIDEO_BLOCK_0_3_1_MASK \
+					(1L << 0x06)
+# define SEEK_H262_VIDEO_BLOCK_0_6_1_MASK \
+					(1L << 0x08)
+# define SEEK_H262_VIDEO_BLOCK_1_0_1_MASK \
+					(1L << 0x0a)
+# define SEEK_H262_VIDEO_BLOCK_1_1_1_MASK \
+					(1L << 0x0c)
+# define SEEK_H262_VIDEO_BLOCK_1_2_1_MASK \
+					(1L << 0x0e)
+# define SEEK_H262_VIDEO_BLOCK_1_3_1_MASK \
+					(1L << 0x10)
+# define SEEK_H262_VIDEO_BLOCK_1_6_1_MASK \
+					(1L << 0x12)
+#endif				/* __Berkeley_FUCK_UP__ == 1 */
+
+/*
+ * aspect ratio information definitions
+ */
+#define SEEK_H262_IS_DAR		1
+#define SEEK_H262_IS_SAR		2
+
+/*
+ * block alignment definitions
+ */
+#define SEEK_H262_BLOCK_ALIGNMENT	8
+
+/*
+ * block alignment mode definitions
+ */
+#if !__SEEK_H262_ALIGN_IDCT_BLOCK__
+# define __SEEK_H262_CCC_ALIGN_COEFFICIENTS__ \
+					0
+#elif !defined __SEEK_H262_ATTRIBUTE_ALIGNED_MAX__
+# define __SEEK_H262_CCC_ALIGN_COEFFICIENTS__ \
+					0
+#elif SEEK_H262_BLOCK_ALIGNMENT == 1
+# define __SEEK_H262_CCC_ALIGN_COEFFICIENTS__ \
+					0
+#elif __SEEK_H262_ATTRIBUTE_ALIGNED_MAX__ < SEEK_H262_BLOCK_ALIGNMENT
+# define __SEEK_H262_CCC_ALIGN_COEFFICIENTS__ \
+					0
+#else
+# define __SEEK_H262_CCC_ALIGN_COEFFICIENTS__ \
+					1
+#endif				/* !__ALIGN_IDCT_BLOCK__ */
+
+/*
+ * block alignment mode definitions (continued)
+ */
+#if __SEEK_H262_CCC_ALIGN_COEFFICIENTS__
+# define __SEEK_H262_FIX_ALIGN_COEFFICIENTS__ \
+					0
+#elif !__SEEK_H262_ALIGN_IDCT_BLOCK__
+# define __SEEK_H262_FIX_ALIGN_COEFFICIENTS__ \
+					0
+#elif SEEK_H262_BLOCK_ALIGNMENT == 1
+# define __SEEK_H262_FIX_ALIGN_COEFFICIENTS__ \
+					0
+#else
+# define __SEEK_H262_FIX_ALIGN_COEFFICIENTS__ \
+					1
+#endif				/* __CCC_ALIGN_COEFFICIENTS__ */
+
+/*
+ * block definitions
+ */
+#if !__ENABLE_BLOCK_META_DATA__
+# if 1
+#  define SEEK_H262_1ST_BLOCK_OFFSET	00000
+#  define SEEK_H262_BLOCK_SIZE		00100
+# endif				/* 1 */
+#elif !__SHORT_ENDED_ARITHMETIC__
+# if SEEK_H262_BLOCK_ALIGNMENT == 1
+#  define SEEK_H262_1ST_BLOCK_OFFSET	00001
+#  define SEEK_H262_BLOCK_SIZE		00101
+# else
+#  define SEEK_H262_1ST_BLOCK_OFFSET	00002
+#  define SEEK_H262_BLOCK_SIZE		00102
+# endif				/* SEEK_H262_BLOCK_ALIGNMENT == 1 */
+#else
+# if SEEK_H262_BLOCK_ALIGNMENT == 1
+#  define SEEK_H262_1ST_BLOCK_OFFSET	00002
+#  define SEEK_H262_BLOCK_SIZE		00102
+# else
+#  define SEEK_H262_1ST_BLOCK_OFFSET	00004
+#  define SEEK_H262_BLOCK_SIZE		00104
+# endif				/* SEEK_H262_BLOCK_ALIGNMENT == 1 */
+#endif				/* !__ENABLE_BLOCK_META_DATA__ */
+
+/*
+ * chroma format definitions
+ */
+#define SEEK_H262_H1V1			014
+#define SEEK_H262_H2V1			010
+#define SEEK_H262_H2V2			006
+
+/*
+ * colour primaries definitions
+ */
+#define SEEK_H262_PRIMARIES__forbidden_	0
+#define SEEK_H262_PRIMARIES_ITU_R_Recommendation_709__1990_ \
+					1
+#define SEEK_H262_PRIMARIES_Unspecified_Video \
+					2
+#define SEEK_H262_PRIMARIES_reserved	3
+#define SEEK_H262_PRIMARIES_ITU_R_Recommendation_624_4_System_M \
+					4
+#define SEEK_H262_PRIMARIES_ITU_R_Recommendation_624_4_System_B__G \
+					5
+#define SEEK_H262_PRIMARIES_SMPTE_170M	6
+#define SEEK_H262_PRIMARIES_SMPTE_240M__1987_ \
+					7
+
+/*
+ * color space definitions
+ */
+#define SEEK_H262_GRAYSCALE		0
+#define SEEK_H262_YCbCr			1
+#define SEEK_H262_none			2
+#define SEEK_H262_SKIP			3
+
+/*
+ * extra video attribute mask definitions
+ */
+#if __ENABLE_X00000100___HACK_0__
+# define SEEK_H262_VIDEO_X00000100___HACK_0_MASK \
+					(1L << 0x00)
+#endif				/* __ENABLE_X00000100___HACK_0__ */
+#if __ENABLE_X00000100___HACK_1__
+# define SEEK_H262_VIDEO_X00000100___HACK_1_MASK \
+					(1L << 0x01)
+#endif				/* __ENABLE_X00000100___HACK_1__ */
+#if __ENABLE_X00000100___HACK_2__
+# define SEEK_H262_VIDEO_X00000100___HACK_2_MASK \
+					(1L << 0x02)
+#endif				/* __ENABLE_X00000100___HACK_2__ */
+#if __ENABLE_X000001AF___HACK_0__
+# define SEEK_H262_VIDEO_X000001AF___HACK_0_MASK \
+					(1L << 0x03)
+#endif				/* __ENABLE_X000001AF___HACK_0__ */
+#if __ENABLE_X000001AF___HACK_3__
+# define SEEK_H262_VIDEO_X000001AF___HACK_3_MASK \
+					(1L << 0x04)
+#endif				/* __ENABLE_X000001AF___HACK_3__ */
+#if __ENABLE_X000001AF___HACK_x__
+# define SEEK_H262_VIDEO_X000001AF___HACK_x_MASK \
+					(1L << 0x05)
+#endif				/* __ENABLE_X000001AF___HACK_x__ */
+#if __ENABLE_X000001B2___HACK_0__
+# define SEEK_H262_VIDEO_X000001B2___HACK_0_MASK \
+					(1L << 0x06)
+#endif				/* __ENABLE_X000001B2___HACK_0__ */
+#if __ENABLE_X000001B3___HACK_0__
+# define SEEK_H262_VIDEO_X000001B3___HACK_0_MASK \
+					(1L << 0x07)
+#endif				/* __ENABLE_X000001B3___HACK_0__ */
+#if __ENABLE_X000001B3___HACK_1__
+# define SEEK_H262_VIDEO_X000001B3___HACK_1_MASK \
+					(1L << 0x08)
+#endif				/* __ENABLE_X000001B3___HACK_1__ */
+#if __ENABLE_X000001B5___HACK_0__
+# define SEEK_H262_VIDEO_X000001B5___HACK_0_MASK \
+					(1L << 0x09)
+#endif				/* __ENABLE_X000001B5___HACK_0__ */
+#if __ENABLE_X000001B5_1_HACK_0__
+# define SEEK_H262_VIDEO_X000001B5_1_HACK_0_MASK \
+					(1L << 0x0a)
+#endif				/* __ENABLE_X000001B5_1_HACK_0__ */
+#if __ENABLE_X000001B5_1_HACK_1__
+# define SEEK_H262_VIDEO_X000001B5_1_HACK_1_MASK \
+					(1L << 0x0b)
+#endif				/* __ENABLE_X000001B5_1_HACK_1__ */
+#if __ENABLE_X000001B5_1_HACK_2__
+# define SEEK_H262_VIDEO_X000001B5_1_HACK_2_MASK \
+					(1L << 0x0c)
+#endif				/* __ENABLE_X000001B5_1_HACK_2__ */
+#if __ENABLE_X000001B5_2_HACK_0__
+# define SEEK_H262_VIDEO_X000001B5_2_HACK_0_MASK \
+					(1L << 0x0d)
+#endif				/* __ENABLE_X000001B5_2_HACK_0__ */
+#if __ENABLE_X000001B5_2_HACK_1__
+# define SEEK_H262_VIDEO_X000001B5_2_HACK_1_MASK \
+					(1L << 0x0e)
+#endif				/* __ENABLE_X000001B5_2_HACK_1__ */
+#if __ENABLE_X000001B5_3_HACK_0__
+# define SEEK_H262_VIDEO_X000001B5_3_HACK_0_MASK \
+					(1L << 0x0f)
+#endif				/* __ENABLE_X000001B5_3_HACK_0__ */
+#if __ENABLE_X000001B5_3_HACK_1__
+# define SEEK_H262_VIDEO_X000001B5_3_HACK_1_MASK \
+					(1L << 0x10)
+#endif				/* __ENABLE_X000001B5_3_HACK_1__ */
+#if __ENABLE_X000001B5_5_HACK_0__
+# define SEEK_H262_VIDEO_X000001B5_5_HACK_0_MASK \
+					(1L << 0x11)
+#endif				/* __ENABLE_X000001B5_5_HACK_0__ */
+#if __ENABLE_X000001B5_5_HACK_1__
+# define SEEK_H262_VIDEO_X000001B5_5_HACK_1_MASK \
+					(1L << 0x12)
+#endif				/* __ENABLE_X000001B5_5_HACK_1__ */
+#if __ENABLE_X000001B5_7_HACK_0__
+# define SEEK_H262_VIDEO_X000001B5_7_HACK_0_MASK \
+					(1L << 0x13)
+#endif				/* __ENABLE_X000001B5_7_HACK_0__ */
+#if __ENABLE_X000001B5_7_HACK_1__
+# define SEEK_H262_VIDEO_X000001B5_7_HACK_1_MASK \
+					(1L << 0x14)
+#endif				/* __ENABLE_X000001B5_7_HACK_1__ */
+#if __ENABLE_X000001B5_8_HACK_0__
+# define SEEK_H262_VIDEO_X000001B5_8_HACK_0_MASK \
+					(1L << 0x15)
+#endif				/* __ENABLE_X000001B5_8_HACK_0__ */
+#if __ENABLE_X000001B5_8_HACK_1__
+# define SEEK_H262_VIDEO_X000001B5_8_HACK_1_MASK \
+					(1L << 0x16)
+#endif				/* __ENABLE_X000001B5_8_HACK_1__ */
+#if __ENABLE_X000001B5_9_HACK_0__
+# define SEEK_H262_VIDEO_X000001B5_9_HACK_0_MASK \
+					(1L << 0x17)
+#endif				/* __ENABLE_X000001B5_9_HACK_0__ */
+#if __ENABLE_X000001B5_9_HACK_1__
+# define SEEK_H262_VIDEO_X000001B5_9_HACK_1_MASK \
+					(1L << 0x18)
+#endif				/* __ENABLE_X000001B5_9_HACK_1__ */
+#if __ENABLE_X000001B5_A_HACK_0__
+# define SEEK_H262_VIDEO_X000001B5_A_HACK_0_MASK \
+					(1L << 0x19)
+#endif				/* __ENABLE_X000001B5_A_HACK_0__ */
+#if __ENABLE_X000001B5_A_HACK_1__
+# define SEEK_H262_VIDEO_X000001B5_A_HACK_1_MASK \
+					(1L << 0x1a)
+#endif				/* __ENABLE_X000001B5_A_HACK_1__ */
+#if __ENABLE_X000001B8___HACK_0__
+# define SEEK_H262_VIDEO_X000001B8___HACK_0_MASK \
+					(1L << 0x1b)
+#endif				/* __ENABLE_X000001B8___HACK_0__ */
+
+/*
+ * frame_rate_code definitions
+ */
+#define SEEK_H262_FORBIDDEN		0
+#define SEEK_H262_RESERVED		((unsigned) ~0)
+
+/*
+ * macroblock mode definitions
+ */
+#define SEEK_H262_macroblock_intra_mask	(1L << 0x03)
+#define SEEK_H262_macroblock_motion_backward_mask \
+					(1L << 0x05)
+#define SEEK_H262_macroblock_motion_forward_mask \
+					(1L << 0x06)
+#define SEEK_H262_macroblock_pattern_mask \
+					(1L << 0x04)
+#define SEEK_H262_macroblock_quant_mask	(1L << 0x07)
+#define SEEK_H262_permitted_spatial_temporal_weight_classes_mask \
+					(3L << 0x00)
+#define SEEK_H262_spatial_temporal_weight_code_flag_mask \
+					(1L << 0x02)
+
+/*
+ * macroblock size definitions
+ */
+#define SEEK_H262_MAXIMUM_MACROBLOCK_SIZE \
+					18693
+
+/*
+ * matrix coefficients definitions
+ */
+#define SEEK_H262_MATRIX__forbidden_	0
+#define SEEK_H262_MATRIX_ITU_R_Recommendation_709__1990_ \
+					1
+#define SEEK_H262_MATRIX_Unspecified_Video \
+					2
+#define SEEK_H262_MATRIX_reserved	3
+#define SEEK_H262_MATRIX_FCC		4
+#define SEEK_H262_MATRIX_ITU_R_Recommendation_624_4_System_B__G \
+					5
+#define SEEK_H262_MATRIX_SMPTE_170M	6
+#define SEEK_H262_MATRIX_SMPTE_240M__1987_ \
+					7
+
+/*
+ * miscellaneous definitions
+ */
+#if !__ENABLE_BLOCK_META_DATA__
+# if 1
+#  define SEEK_H262_BLOCK_SIZEx006	00600
+#  define SEEK_H262_BLOCK_SIZEx014	01400
+# endif				/* 1 */
+#elif !__SHORT_ENDED_ARITHMETIC__
+# if SEEK_H262_BLOCK_ALIGNMENT == 1
+#  define SEEK_H262_BLOCK_SIZEx006	00606
+#  define SEEK_H262_BLOCK_SIZEx014	01414
+# else
+#  define SEEK_H262_BLOCK_SIZEx006	00614
+#  define SEEK_H262_BLOCK_SIZEx014	01430
+# endif				/* SEEK_H262_BLOCK_ALIGNMENT == 1 */
+#else
+# if SEEK_H262_BLOCK_ALIGNMENT == 1
+#  define SEEK_H262_BLOCK_SIZEx006	00614
+#  define SEEK_H262_BLOCK_SIZEx014	01430
+# else
+#  define SEEK_H262_BLOCK_SIZEx006	00630
+#  define SEEK_H262_BLOCK_SIZEx014	01460
+# endif				/* SEEK_H262_BLOCK_ALIGNMENT == 1 */
+#endif				/* !__ENABLE_BLOCK_META_DATA__ */
+
+/*
+ * picture coding type definitions
+ */
+#define SEEK_H262_bidirectionally_predictive_coded \
+					0x03
+#define SEEK_H262_dc_intra_coded	0x04
+#define SEEK_H262_intra_coded		0x01
+#define SEEK_H262_predictive_coded	0x02
+
+/*
+ * picture structure definitions
+ */
+#define SEEK_H262_Bottom_Field		0x02
+#define SEEK_H262_Frame_picture		0x03
+#define SEEK_H262_Top_Field		0x01
+
+/*
+ * scalable mode definitions
+ */
+#define SEEK_H262_SNR_scalability	0x08
+#define SEEK_H262_data_partitioning	0x00
+#define SEEK_H262_spatial_scalability	0x04
+#define SEEK_H262_temporal_scalability	0x0c
+
+/*
+ * skip frames definitions
+ */
+#define SEEK_H262_SAVE_PAST		(1L << 0x00)
+#define SEEK_H262_SKIP_bidirectionally_predictive_coded \
+					(1L << 0x01)
+
+/*
+ * stream descriptor definitions
+ */
+#define SEEK_H262_CA_descriptor		0x09
+#define SEEK_H262_ISO_639_language_descriptor \
+					0x0a
+#define SEEK_H262_audio_stream_descriptor \
+					0x03
+#define SEEK_H262_copyright_descriptor	0x0d
+#define SEEK_H262_data_stream_alignment_descriptor \
+					0x06
+#define SEEK_H262_hierarchy_descriptor	0x04
+#define SEEK_H262_multiplex_buffer_utilization_descriptor \
+					0x0c
+#define SEEK_H262_registration_descriptor \
+					0x05
+#define SEEK_H262_system_clock_descriptor \
+					0x0b
+#define SEEK_H262_target_background_grid_descriptor \
+					0x07
+#define SEEK_H262_video_stream_descriptor \
+					0x02
+#define SEEK_H262_video_window_descriptor \
+					0x08
+
+/*
+ * system attribute mask definitions
+ */
+#define SEEK_H262_SYSTEM_ABORT_DECODING_MASK \
+					(1L << 0x00)
+#define SEEK_H262_SYSTEM_BUFFER_MASK	(1L << 0x01)
+#define SEEK_H262_SYSTEM_CORRECT_UNDERFLOW_MASK \
+					(1L << 0x02)
+#define SEEK_H262_SYSTEM_MINIMUM_USEFUL_SIZE_MASK \
+					(1L << 0x03)
+#define SEEK_H262_SYSTEM_MPEG2_PROGRAM_STREAM_ID_MASK \
+					(1L << 0x04)
+#define SEEK_H262_SYSTEM_NEXT_START_CODE_MASK \
+					(1L << 0x05)
+#define SEEK_H262_SYSTEM_PACKET_DATA_MASK \
+					(1L << 0x06)
+#define SEEK_H262_SYSTEM_SEEK_STREAM_MASK \
+					(1L << 0x07)
+#define SEEK_H262_SYSTEM_SIZE_MASK	(1L << 0x08)
+#if __ENABLE_X000001BA___HACK_1__
+# define SEEK_H262_SYSTEM_X000001BA___HACK_1_MASK \
+					(1L << 0x09)
+#endif				/* __ENABLE_X000001BA___HACK_1__ */
+#if __ENABLE_X000001BB___HACK_1__
+# define SEEK_H262_SYSTEM_X000001BB___HACK_1_MASK \
+					(1L << 0x0a)
+#endif				/* __ENABLE_X000001BB___HACK_1__ */
+#if __ENABLE_X000001BB___HACK_2__
+# define SEEK_H262_SYSTEM_X000001BB___HACK_2_MASK \
+					(1L << 0x0b)
+#endif				/* __ENABLE_X000001BB___HACK_2__ */
+#if __ENABLE_X000001BC___HACK_1__
+# define SEEK_H262_SYSTEM_X000001BC___HACK_1_MASK \
+					(1L << 0x0c)
+#endif				/* __ENABLE_X000001BC___HACK_1__ */
+#if __ENABLE_X000001BC___HACK_2__
+# define SEEK_H262_SYSTEM_X000001BC___HACK_2_MASK \
+					(1L << 0x0d)
+#endif				/* __ENABLE_X000001BC___HACK_2__ */
+#if __ENABLE_X000001BC___HACK_3__
+# define SEEK_H262_SYSTEM_X000001BC___HACK_3_MASK \
+					(1L << 0x0e)
+#endif				/* __ENABLE_X000001BC___HACK_3__ */
+#if __ENABLE_X000001BC___HACK_4__
+# define SEEK_H262_SYSTEM_X000001BC___HACK_4_MASK \
+					(1L << 0x0f)
+#endif				/* __ENABLE_X000001BC___HACK_4__ */
+#if __ENABLE_X000001FF___HACK_0__
+# define SEEK_H262_SYSTEM_X000001FF___HACK_0_MASK \
+					(1L << 0x10)
+#endif				/* __ENABLE_X000001FF___HACK_0__ */
+#if __ENABLE_X000001FF___HACK_1__
+# define SEEK_H262_SYSTEM_X000001FF___HACK_1_MASK \
+					(1L << 0x11)
+#endif				/* __ENABLE_X000001FF___HACK_1__ */
+#if __ENABLE_X000001FF___HACK_2__
+# define SEEK_H262_SYSTEM_X000001FF___HACK_2_MASK \
+					(1L << 0x12)
+#endif				/* __ENABLE_X000001FF___HACK_2__ */
+#if __ENABLE_X000001S1___HACK_3__
+# define SEEK_H262_SYSTEM_X000001S1___HACK_3_MASK \
+					(1L << 0x13)
+#endif				/* __ENABLE_X000001S1___HACK_3__ */
+#if __ENABLE_X000001S1___HACK_4__
+# define SEEK_H262_SYSTEM_X000001S1___HACK_4_MASK \
+					(1L << 0x14)
+#endif				/* __ENABLE_X000001S1___HACK_4__ */
+#if __ENABLE_X000001S1___HACK_5__
+# define SEEK_H262_SYSTEM_X000001S1___HACK_5_MASK \
+					(1L << 0x15)
+#endif				/* __ENABLE_X000001S1___HACK_5__ */
+#if __ENABLE_X000001S1___HACK_6__
+# define SEEK_H262_SYSTEM_X000001S1___HACK_6_MASK \
+					(1L << 0x16)
+#endif				/* __ENABLE_X000001S1___HACK_6__ */
+#if __ENABLE_X000001S1___HACK_7__
+# define SEEK_H262_SYSTEM_X000001S1___HACK_7_MASK \
+					(1L << 0x17)
+#endif				/* __ENABLE_X000001S1___HACK_7__ */
+#if __ENABLE_X000001S1___HACK_8__
+# define SEEK_H262_SYSTEM_X000001S1___HACK_8_MASK \
+					(1L << 0x18)
+#endif				/* __ENABLE_X000001S1___HACK_8__ */
+#if __ENABLE_X000001S1___HACK_9__
+# define SEEK_H262_SYSTEM_X000001S1___HACK_9_MASK \
+					(1L << 0x19)
+#endif				/* __ENABLE_X000001S1___HACK_9__ */
+
+/*
+ * system error definitions
+ */
+#define SEEK_H262_SYSTEM_BAD_IMPLEMENTATION \
+					0x02
+#define SEEK_H262_SYSTEM_FAILED_PACK_HEADER_MARKER \
+					0x03
+#define SEEK_H262_SYSTEM_FAILED_PACK_MARKER \
+					0x04
+#define SEEK_H262_SYSTEM_FAILED_PES_PACKET_MARKER \
+					0x05
+#define SEEK_H262_SYSTEM_FAILED_P_STD_BUFFER_MARKER \
+					0x06
+#define SEEK_H262_SYSTEM_FAILED_STUFFING_BYTE \
+					0x07
+#define SEEK_H262_SYSTEM_IMPROPER_START_CODE \
+					0x08
+#define SEEK_H262_SYSTEM_INVALID_HEADER_LENGTH \
+					0x09
+#define SEEK_H262_SYSTEM_INVALID_PACKET	0x0a
+#define SEEK_H262_SYSTEM_INVALID_PACKET_LENGTH \
+					0x0b
+#define SEEK_H262_SYSTEM_INVALID_PES_HEADER_DATA_LENGTH \
+					0x0c
+#define SEEK_H262_SYSTEM_INVALID_PES_PACKET_LENGTH \
+					0x0d
+#define SEEK_H262_SYSTEM_INVALID_PROGRAM_STREAM_DIRECTORY_PES_PACKET \
+					0x0e
+#define SEEK_H262_SYSTEM_INVALID_PROGRAM_STREAM_MAP_PES_PACKET \
+					0x0f
+#define SEEK_H262_SYSTEM_INVALID_PTS_DTS_FLAGS \
+					0x10
+#define SEEK_H262_SYSTEM_UNSET_MARKER_BIT \
+					0x11
+#define SEEK_H262_SYSTEM_UNSET_MARKER_BITS \
+					0x12
+
+#define SEEK_H262_SYSTEM_NUMBER_OF_ERROR_CODES \
+					0x13
+
+/*
+ * transfer_characteristic definitions
+ */
+#define SEEK_H262_TRANSFER_CHARACTERISTIC__forbidden_ \
+					0
+#define SEEK_H262_TRANSFER_CHARACTERISTIC_ITU_R_Recommendation_709__1990_ \
+					1
+#define SEEK_H262_TRANSFER_CHARACTERISTIC_Unspecified_Video \
+					2
+#define SEEK_H262_TRANSFER_CHARACTERISTIC_reserved \
+					3
+#define SEEK_H262_TRANSFER_CHARACTERISTIC_ITU_R_Recommendation_624_4_System_M \
+					4
+#define SEEK_H262_TRANSFER_CHARACTERISTIC_ITU_R_Recommendation_624_4_System_B__G \
+					5
+#define SEEK_H262_TRANSFER_CHARACTERISTIC_SMPTE_170M \
+					6
+#define SEEK_H262_TRANSFER_CHARACTERISTIC_SMPTE_240M__1987_ \
+					7
+#define SEEK_H262_TRANSFER_CHARACTERISTIC_Linear_transfer_characteristics \
+					8
+
+/*
+ * video attribute mask definitions
+ */
+#define SEEK_H262_VIDEO_ABORT_DECODING_MASK \
+					(1L << 0x00)
+#define SEEK_H262_VIDEO_ALLOC_STORAGE_MASK \
+					(1L << 0x01)
+#define SEEK_H262_VIDEO_BUFFER_MASK	(1L << 0x02)
+#if __Berkeley_FUCK_UP__ == 1
+# define SEEK_H262_VIDEO_Berkeley_FUCK_UP_MASK \
+					(1L << 0x03)
+#endif				/* __Berkeley_FUCK_UP__ == 1 */
+#define SEEK_H262_VIDEO_COLOR_SPACE_MASK \
+					(1L << 0x04)
+#define SEEK_H262_VIDEO_CORRECT_UNDERFLOW_MASK \
+					(1L << 0x05)
+#define SEEK_H262_VIDEO_DO_RELEASE_MASK (1L << 0x06)
+#define SEEK_H262_VIDEO_IDCT_ADD_BLOCK_MASK \
+					(1L << 0x07)
+#define SEEK_H262_VIDEO_IDCT_SET_BLOCK_MASK \
+					(1L << 0x08)
+#define SEEK_H262_VIDEO_MINIMUM_USEFUL_SIZE_MASK \
+					(1L << 0x09)
+#define SEEK_H262_VIDEO_NEXT_START_CODE_MASK \
+					(1L << 0x0a)
+#define SEEK_H262_VIDEO_NExT_START_CODE_MASK \
+					(1L << 0x0b)
+#define SEEK_H262_VIDEO_SIZE_MASK	(1L << 0x0c)
+
+/*
+ * video error definitions
+ */
+#define SEEK_H262_VIDEO_CHANGED_ASPECT_RATIO_INFORMATION \
+					0x02
+#define SEEK_H262_VIDEO_CHANGED_BIT_RATE_EXTENSION \
+					0x03
+#define SEEK_H262_VIDEO_CHANGED_BIT_RATE_VALUE \
+					0x04
+#define SEEK_H262_VIDEO_CHANGED_CHROMA_FORMAT \
+					0x05
+#define SEEK_H262_VIDEO_CHANGED_CONSTRAINED_PARAMETERS_FLAG \
+					0x06
+#define SEEK_H262_VIDEO_CHANGED_FRAME_RATE_CODE \
+					0x07
+#define SEEK_H262_VIDEO_CHANGED_FRAME_RATE_EXTENSION_D \
+					0x08
+#define SEEK_H262_VIDEO_CHANGED_FRAME_RATE_EXTENSION_N \
+					0x09
+#define SEEK_H262_VIDEO_CHANGED_HORIZONTAL_SIZE_EXTENSION \
+					0x0a
+#define SEEK_H262_VIDEO_CHANGED_HORIZONTAL_SIZE_VALUE \
+					0x0b
+#define SEEK_H262_VIDEO_CHANGED_LOW_DELAY \
+					0x0d
+#define SEEK_H262_VIDEO_CHANGED_PROFILE_AND_LEVEL_INDICATION \
+					0x0e
+#define SEEK_H262_VIDEO_CHANGED_PROGRESSIVE_SEQUENCE \
+					0x0f
+#define SEEK_H262_VIDEO_CHANGED_SEQUENCE_DISPLAY_EXTENSION \
+					0x10
+#define SEEK_H262_VIDEO_CHANGED_SEQUENCE_EXTENSION \
+					0x11
+#define SEEK_H262_VIDEO_CHANGED_SEQUENCE_HEADER \
+					0x12
+#define SEEK_H262_VIDEO_CHANGED_SEQUENCE_SCALABLE_EXTENSION \
+					0x13
+#define SEEK_H262_VIDEO_CHANGED_VBV_BUFFER_SIZE_EXTENSION \
+					0x14
+#define SEEK_H262_VIDEO_CHANGED_VBV_BUFFER_SIZE_VALUE \
+					0x15
+#define SEEK_H262_VIDEO_CHANGED_VERTICAL_SIZE_EXTENSION \
+					0x16
+#define SEEK_H262_VIDEO_CHANGED_VERTICAL_SIZE_VALUE \
+					0x17
+#define SEEK_H262_VIDEO_IMPROPER_INTRA_QUANTISER \
+					0x18
+#define SEEK_H262_VIDEO_IMPROPER_START_CODE \
+					0x19
+#define SEEK_H262_VIDEO_INVALID_11172_PICTURE_HEADER_INFORMATION \
+					0x1a
+#define SEEK_H262_VIDEO_INVALID_CHROMA_FORMAT \
+					0x1b
+#define SEEK_H262_VIDEO_INVALID_CHROMA_INTRA_QUANTISER \
+					0x1c
+#define SEEK_H262_VIDEO_INVALID_CODE	0x1d
+#define SEEK_H262_VIDEO_INVALID_ESCAPE_CODE \
+					0x1e
+#define SEEK_H262_VIDEO_INVALID_EXTENSION_IDENTIFIER \
+					0x1f
+#define SEEK_H262_VIDEO_INVALID_FIELD_FRAME_PRED_FRAME_DCT \
+					0x20
+#define SEEK_H262_VIDEO_INVALID_FIELD_PICTURE_CODING_TYPE \
+					0x21
+#define SEEK_H262_VIDEO_INVALID_FIELD_TEMPORAL_REFERENCE \
+					0x22
+#define SEEK_H262_VIDEO_INVALID_F_CODES	0x23
+#define SEEK_H262_VIDEO_INVALID_F_CODE_0__0_ \
+					0x24
+#define SEEK_H262_VIDEO_INVALID_F_CODE_0__1_ \
+					0x25
+#define SEEK_H262_VIDEO_INVALID_F_CODE_1__0_ \
+					0x26
+#define SEEK_H262_VIDEO_INVALID_F_CODE_1__1_ \
+					0x27
+#define SEEK_H262_VIDEO_INVALID_INTRA_QUANTISER \
+					0x28
+#define SEEK_H262_VIDEO_INVALID_MACROBLOCK_ADDRESS_INCREMENT \
+					0x29
+#define SEEK_H262_VIDEO_INVALID_MACROBLOCK_TYPE \
+					0x2a
+#define SEEK_H262_VIDEO_INVALID_MOTION_TYPE \
+					0x2b
+#define SEEK_H262_VIDEO_INVALID_PICTURE_CODING_TYPE \
+					0x2c
+#define SEEK_H262_VIDEO_INVALID_PICTURE_STRUCTURE \
+					0x2d
+#define SEEK_H262_VIDEO_INVALID_PROGRESSIVE_FRAME_PRED_FRAME_DCT \
+					0x2e
+#define SEEK_H262_VIDEO_INVALID_PROGRESSIVE_SEQUENCE_PICTURE_STRUCTURE \
+					0x2f
+#define SEEK_H262_VIDEO_INVALID_REPEAT_FIRST_FIELD \
+					0x30
+#define SEEK_H262_VIDEO_INVALID_SEQUENCE_HEADER \
+					0x31
+#define SEEK_H262_VIDEO_INVALID_SLICE_START_CODE \
+					0x32
+#define SEEK_H262_VIDEO_INVALID_TIME_CODE \
+					0x33
+#define SEEK_H262_VIDEO_MISSING_SEQUENCE_DISPLAY_EXTENSION \
+					0x34
+#define SEEK_H262_VIDEO_MISSING_SEQUENCE_SCALABLE_EXTENSION \
+					0x35
+#define SEEK_H262_VIDEO_MISS_F_CODE_0__0_ \
+					0x36
+#define SEEK_H262_VIDEO_MISS_F_CODE_0__1_ \
+					0x37
+#define SEEK_H262_VIDEO_MISS_F_CODE_1__0_ \
+					0x38
+#define SEEK_H262_VIDEO_MISS_F_CODE_1__1_ \
+					0x39
+#define SEEK_H262_VIDEO_NULL_CHROMA_INTRA_QUANTISER \
+					0x3a
+#define SEEK_H262_VIDEO_NULL_CHROMA_NON_INTRA_QUANTISER \
+					0x3b
+#define SEEK_H262_VIDEO_NULL_F_CODE_0__0_ \
+					0x3c
+#define SEEK_H262_VIDEO_NULL_F_CODE_0__1_ \
+					0x3d
+#define SEEK_H262_VIDEO_NULL_F_CODE_1__0_ \
+					0x3e
+#define SEEK_H262_VIDEO_NULL_F_CODE_1__1_ \
+					0x3f
+#define SEEK_H262_VIDEO_NULL_INTRA_QUANTISER \
+					0x40
+#define SEEK_H262_VIDEO_NULL_MACROBLOCK_QUANTISER_SCALE \
+					0x41
+#define SEEK_H262_VIDEO_NULL_NON_INTRA_QUANTISER \
+					0x42
+#define SEEK_H262_VIDEO_NULL_SLICE_QUANTISER_SCALE \
+					0x43
+#define SEEK_H262_VIDEO_SLICE_FAULT	0x44
+#define SEEK_H262_VIDEO_UNEXPECTED_PICTURE_DISPLAY_EXTENSION \
+					0x45
+#define SEEK_H262_VIDEO_UNEXPECTED_SEQUENCE_END_CODE \
+					0x46
+#define SEEK_H262_VIDEO_UNSET_MARKER_BIT \
+					0x47
+#define SEEK_H262_VIDEO_UNSET_MARKER_BITS \
+					0x48
+
+#define SEEK_H262_VIDEO_NUMBER_OF_ERROR_CODES \
+					0x49
+
+/*
+ * video motion attribute mask definitions
+ */
+#define SEEK_H262_VIDEO_BLOCK_0_0___MASK \
+					(1L << 0x01)
+#define SEEK_H262_VIDEO_BLOCK_0_1___MASK \
+					(1L << 0x03)
+#define SEEK_H262_VIDEO_BLOCK_0_2___MASK \
+					(1L << 0x05)
+#define SEEK_H262_VIDEO_BLOCK_0_3___MASK \
+					(1L << 0x07)
+#define SEEK_H262_VIDEO_BLOCK_0_6___MASK \
+					(1L << 0x09)
+#define SEEK_H262_VIDEO_BLOCK_1_0___MASK \
+					(1L << 0x0b)
+#define SEEK_H262_VIDEO_BLOCK_1_1___MASK \
+					(1L << 0x0d)
+#define SEEK_H262_VIDEO_BLOCK_1_2___MASK \
+					(1L << 0x0f)
+#define SEEK_H262_VIDEO_BLOCK_1_3___MASK \
+					(1L << 0x11)
+#define SEEK_H262_VIDEO_BLOCK_1_6___MASK \
+					(1L << 0x13)
+
+/*
+ * video_format definitions
+ */
+#define SEEK_H262_component		0
+#define SEEK_H262_PAL			1
+#define SEEK_H262_NTSC			2
+#define SEEK_H262_SECAM			3
+#define SEEK_H262_MAC			4
+#define SEEK_H262_Unspecified_video_format \
+					5
+
+/*
+ * whatever error definitions
+ */
+#define SEEK_H262_WHATEVER_FAILED_START_CODE_LOOKUP \
+					0x01
+
+#if __SHORT_ENDED_ARITHMETIC__
+typedef short seek_h262_coefficient_type;
+#else
+typedef int seek_h262_coefficient_type;
+#endif				/* __SHORT_ENDED_ARITHMETIC__ */
+
+typedef struct seek_h262_11172_macroblock_type {
+    int recon_down_back, recon_down_for, recon_right_back, recon_right_for;
+#if __SEEK_H262_CCC_ALIGN_COEFFICIENTS__
+    seek_h262_coefficient_type coefficients[SEEK_H262_BLOCK_SIZEx006]
+	__attribute__ ((aligned(SEEK_H262_BLOCK_ALIGNMENT)));
+#elif __SEEK_H262_FIX_ALIGN_COEFFICIENTS__
+    seek_h262_coefficient_type *coefficients;
+#else
+    seek_h262_coefficient_type coefficients[SEEK_H262_BLOCK_SIZEx006];
+#endif				/* __SEEK_H262_CCC_ALIGN_COEFFICIENTS__ */
+    unsigned dc_sparse, macroblock_address, macroblock_address_increment,
+	packed_flags, pattern_code, previous_macroblock_address;
+} seek_h262_11172_macroblock_type;
+
+typedef struct seek_h262_11172_video_attributes_type {
+    void (*______macroblock[8]) (void *),
+	(*______skipped_macroblocks_x10) (void *),
+	(*______skipped_macroblocks_x18) (void *);
+} seek_h262_11172_video_attributes_type;
+
+typedef struct seek_h262_13818_macroblock_type {
+    int PMV_0_0_0, PMV_0_0_1, PMV_0_1_0, PMV_0_1_1, PMV_1_0_0, PMV_1_0_1,
+	PMV_1_1_0, PMV_1_1_1, vector_0_0_0, vector_0_0_1, vector_0_1_0,
+	vector_0_1_1, vector_1_0_0, vector_1_0_1, vector_1_1_0, vector_1_1_1;
+#if __SEEK_H262_CCC_ALIGN_COEFFICIENTS__
+    seek_h262_coefficient_type coefficients[SEEK_H262_BLOCK_SIZEx014]
+	__attribute__ ((aligned(SEEK_H262_BLOCK_ALIGNMENT)));
+#elif __SEEK_H262_FIX_ALIGN_COEFFICIENTS__
+    seek_h262_coefficient_type *coefficients;
+#else
+    seek_h262_coefficient_type coefficients[SEEK_H262_BLOCK_SIZEx014];
+#endif				/* __SEEK_H262_CCC_ALIGN_COEFFICIENTS__ */
+    unsigned chrominance_slice_address, dc_sparse, dmvector_0, dmvector_1,
+	luminance_slice_address, macroblock_address,
+	macroblock_address_increment, mb_column, mb_row,
+	motion_vertical_field_select_0_0, motion_vertical_field_select_0_1,
+	motion_vertical_field_select_1_0, motion_vertical_field_select_1_1,
+	packed_flags, pattern_code, previous_macroblock_address,
+	spatial_temporal_weight_code;
+} seek_h262_13818_macroblock_type;
+
+typedef struct seek_h262_13818_video_attributes_type {
+    void (*field_macroblock[4]) (void *),
+	(*field_skipped_macroblocks_x10) (void *),
+	(*field_skipped_macroblocks_x18) (void *),
+	(*frame_macroblock[8]) (void *),
+	(*frame_skipped_macroblocks_x10) (void *),
+	(*frame_skipped_macroblocks_x18) (void *);
+} seek_h262_13818_video_attributes_type;
+
+typedef struct seek_h262_block_type {
+    seek_h262_coefficient_type *coefficients;
+    unsigned char *base_address;
+} seek_h262_block_type;
+
+#if __ENABLE_X000001BC___HACK_2__ || __ENABLE_X000001BC___HACK_4__
+typedef struct seek_h262_descriptor_type {
+    unsigned descriptor_length, descriptor_tag;
+    unsigned char data[255];
+} seek_h262_descriptor_type;
+#endif				/* __ENABLE_X000001BC___HACK_2__ || __ENABLE_X000001BC___HACK_4__ */
+
+typedef struct seek_h262_release_type {
+    unsigned flags;
+    unsigned char *Cb, *Cr, *Y;
+    void *private;
+} seek_h262_release_type;
+
+#if __ENABLE_X00000100___HACK_1__
+/*
+ * picture_header()
+ */
+typedef struct seek_h262_x00000100___type {
+    unsigned backward_f_code, forward_f_code, full_pel_backward_vector,
+	full_pel_forward_vector, picture_coding_type, temporal_reference;
+    void *decoder;
+} seek_h262_x00000100___type;
+#endif				/* __ENABLE_X00000100___HACK_1__ */
+
+#if __ENABLE_X000001AF___HACK_3__
+/*
+ * slice()
+ */
+typedef struct seek_h262_x000001af___type {
+    union {
+	struct {
+	    unsigned extra_information_slice;
+	} x2;
+    } x;
+    void *decoder;
+} seek_h262_x000001af___type;
+#endif				/* __ENABLE_X000001AF___HACK_3__ */
+
+#if __ENABLE_X000001B3___HACK_1__
+/*
+ * sequence_header()
+ */
+typedef struct seek_h262_x000001b3___type {
+    unsigned aspect_ratio_information, frame_rate_code;
+    void *decoder;
+} seek_h262_x000001b3___type;
+#endif				/* __ENABLE_X000001B3___HACK_1__ */
+
+#if __ENABLE_X000001B5_1_HACK_1__
+/*
+ * sequence_extension()
+ */
+typedef struct seek_h262_x000001b5_1_type {
+    int synthetic;
+    unsigned bit_rate, chroma_format, frame_rate_extension_d,
+	frame_rate_extension_n, horizontal_size, load_intra_quantiser_matrix,
+	load_non_intra_quantiser_matrix, profile_and_level_indication,
+	progressive_sequence, vertical_size;
+    unsigned char chroma_intra_quantiser_matrix[64],
+	chroma_non_intra_quantiser_matrix[64], intra_quantiser_matrix[64],
+	non_intra_quantiser_matrix[64];
+    void *decoder;
+} seek_h262_x000001b5_1_type;
+#endif				/* __ENABLE_X000001B5_1_HACK_1__ */
+
+#if __ENABLE_X000001B5_2_HACK_1__
+/*
+ * sequence_display_extension()
+ */
+typedef struct seek_h262_x000001b5_2_type {
+    unsigned colour_description, colour_primaries, display_horizontal_size,
+	display_vertical_size, matrix_coefficients, transfer_characteristics,
+	video_format;
+    void *decoder;
+} seek_h262_x000001b5_2_type;
+#endif				/* __ENABLE_X000001B5_2_HACK_1__ */
+
+#if __ENABLE_X000001B5_1_HACK_2__ || __ENABLE_X000001B5_3_HACK_1__
+/*
+ * quant_matrix_extension()
+ */
+typedef struct seek_h262_x000001b5_3_type {
+    unsigned load_chroma_intra_quantiser_matrix,
+	load_chroma_non_intra_quantiser_matrix, load_intra_quantiser_matrix,
+	load_non_intra_quantiser_matrix;
+    unsigned char chroma_intra_quantiser_matrix[64],
+	chroma_non_intra_quantiser_matrix[64], intra_quantiser_matrix[64],
+	non_intra_quantiser_matrix[64];
+    void *decoder;
+} seek_h262_x000001b5_3_type;
+#endif				/* __ENABLE_X000001B5_1_HACK_2__ || __ENABLE_X000001B5_3_HACK_1__ */
+
+#if __ENABLE_X000001B5_5_HACK_1__
+/*
+ * sequence_scalable_extension()
+ */
+typedef struct seek_h262_x000001b5_5_type {
+    union {
+	struct {
+	    unsigned horizontal_subsampling_factor_m,
+		horizontal_subsampling_factor_n,
+		lower_layer_prediction_horizontal_size,
+		lower_layer_prediction_vertical_size,
+		vertical_subsampling_factor_m,
+		vertical_subsampling_factor_n;
+	} x0;
+	struct {
+	    unsigned mux_to_progressive_sequence, picture_mux_enable,
+		picture_mux_factor, picture_mux_order;
+	} x1;
+    } x;
+    unsigned layer_id, scalable_mode;
+    void *decoder;
+} seek_h262_x000001b5_5_type;
+#endif				/* __ENABLE_X000001B5_5_HACK_1__ */
+
+#if __ENABLE_X000001B5_7_HACK_1__
+/*
+ * picture_display_extension()
+ */
+typedef struct seek_h262_x000001b5_7_type {
+    struct {
+	int frame_centre_horizontal_offset, frame_centre_vertical_offset;
+    } x[3];
+    void *decoder;
+} seek_h262_x000001b5_7_type;
+#endif				/* __ENABLE_X000001B5_7_HACK_1__ */
+
+#if __ENABLE_X000001B5_8_HACK_1__
+/*
+ * picture_coding_extension()
+ */
+typedef struct seek_h262_x000001b5_8_type {
+    unsigned alternate_scan, concealment_motion_vectors, decode_dct_type,
+	decode_motion_type, f_code_0_0, f_code_0_1, f_code_1_0, f_code_1_1,
+	frame_pred_frame_dct, intra_dc_precision, intra_vlc_format,
+	picture_structure, progressive_frame, q_scale_type, repeat_first_field,
+	top_field_first;
+    void *decoder;
+} seek_h262_x000001b5_8_type;
+#endif				/* __ENABLE_X000001B5_8_HACK_1__ */
+
+#if __ENABLE_X000001B5_9_HACK_1__
+/*
+ * picture_spatial_scalable_extension()
+ */
+typedef struct seek_h262_x000001b5_9_type {
+    int lower_layer_horizontal_offset, lower_layer_vertical_offset;
+    unsigned lower_layer_deinterlaced_field_select,
+	lower_layer_progressive_frame, lower_layer_temporal_reference,
+	spatial_temporal_weight_code_table_index;
+    void *decoder;
+} seek_h262_x000001b5_9_type;
+#endif				/* __ENABLE_X000001B5_9_HACK_1__ */
+
+#if __ENABLE_X000001B5_A_HACK_1__
+/*
+ * picture_temporal_scalable_extension()
+ */
+typedef struct seek_h262_x000001b5_a_type {
+    unsigned backward_temporal_reference, forward_temporal_reference,
+	reference_select_code;
+    void *decoder;
+} seek_h262_x000001b5_a_type;
+#endif				/* __ENABLE_X000001B5_A_HACK_1__ */
+
+#if __ENABLE_X000001BA___HACK_1__
+/*
+ * pack_header()
+ */
+typedef struct seek_h262_x000001ba___type {
+    unsigned program_mux_rate, system_clock_reference_0,
+	system_clock_reference_1;
+    void *decoder;
+} seek_h262_x000001ba___type;
+#endif				/* __ENABLE_X000001BA___HACK_1__ */
+
+#if __ENABLE_X000001BB___HACK_1__ || __ENABLE_X000001BB___HACK_2__
+/*
+ * system_header()
+ */
+typedef struct seek_h262_x000001bb___type {
+    union {
+	struct {
+	    unsigned CSPS_flag, audio_bound, fixed_flag, rate_bound,
+		system_audio_lock_flag, system_video_lock_flag, video_bound;
+	} x0;
+	struct {
+	    unsigned PhyphenSTD_buffer_bound_scale,
+		PhyphenSTD_buffer_size_bound, stream_id;
+	} x1;
+    } x;
+    void *decoder;
+} seek_h262_x000001bb___type;
+#endif				/* __ENABLE_X000001BB___HACK_1__ || __ENABLE_X000001BB___HACK_2__ */
+
+#if __ENABLE_X000001BC___HACK_1__ || __ENABLE_X000001BC___HACK_2__ || __ENABLE_X000001BC___HACK_3__ || __ENABLE_X000001BC___HACK_4__
+/*
+ * program_stream_map()
+ */
+typedef struct seek_h262_x000001bc___type {
+    union {
+	struct {
+	    unsigned current_next_indicator, program_stream_map_version;
+	} x0;
+#if __ENABLE_X000001BC___HACK_2__
+	struct seek_h262_descriptor_type x1;
+#endif				/* __ENABLE_X000001BC___HACK_2__ */
+	struct {
+	    unsigned elementary_stream_id, stream_type;
+	} x2;
+#if __ENABLE_X000001BC___HACK_4__
+	struct seek_h262_descriptor_type x3;
+#endif				/* __ENABLE_X000001BC___HACK_4__ */
+    } x;
+    void *decoder;
+} seek_h262_x000001bc___type;
+#endif				/* __ENABLE_X000001BC___HACK_1__ || __ENABLE_X000001BC___HACK_2__ || __ENABLE_X000001BC___HACK_3__ || __ENABLE_X000001BC___HACK_4__ */
+
+#if __ENABLE_X000001FF___HACK_1__ || __ENABLE_X000001FF___HACK_2__
+/*
+ * packet()
+ */
+typedef struct seek_h262_x000001ff___type {
+    union {
+	struct {
+	    unsigned DTS_0, DTS_1, PTS_0, PTS_1;
+	} x0;
+	struct {
+	    unsigned data_size;
+	} x1;
+    } x;
+    void *decoder;
+} seek_h262_x000001ff___type;
+#endif				/* __ENABLE_X000001FF___HACK_1__ || __ENABLE_X000001FF___HACK_2__ */
+
+#if __ENABLE_X000001S1___HACK_3__
+/*
+ * packet()
+ */
+typedef struct seek_h262_x000001s1___type {
+    union {
+	struct {
+	    unsigned DSM_trick_mode_flag, ESCR_flag, ES_rate_flag,
+		PES_CRC_flag, PES_extension_flag, PES_header_data_length,
+		PES_priority, PES_scrambling_control, PTS_DTS_flags,
+		additional_copy_flag, copyright, data_alignment_indicator,
+		original_or_copy;
+	} x2;
+	struct {
+	    unsigned ESCR_base_0, ESCR_base_1, ESCR_extension;
+	} x3;
+	struct {
+	    unsigned ES_rate;
+	} x4;
+	struct {
+	    union {
+		struct {
+		    unsigned field_id, frequency_truncation,
+			intra_slice_refresh;
+		} v0;
+		struct {
+		    unsigned field_rep_cntrl;
+		} v1;
+		struct {
+		    unsigned field_id;
+		} v2;
+		struct {
+		    unsigned field_id, frequency_truncation,
+			intra_slice_refresh;
+		} v3;
+	    } v;
+	    unsigned trick_mode_control;
+	} x5;
+	struct {
+	    unsigned additional_copy_info;
+	} x6;
+	struct {
+	    unsigned previous_PES_packet_CRC;
+	} x7;
+	struct {
+	    unsigned PES_extension_field_flag, PES_private_data_flag,
+		PhyphenSTD_buffer_flag, pack_header_field_flag,
+		program_packet_sequence_control_flag;
+	} x8;
+    } x;
+    void *decoder;
+} seek_h262_x000001s1___type;
+#endif				/* __ENABLE_X000001S1___HACK_3__ */
+
+typedef struct seek_h262_whatever_type {
+    unsigned error, minimum_useful_size, size, start_code;
+    unsigned char *buffer;
+    void (*abort_decoding) (void *), (*correct_underflow) (void *), *private;
+} seek_h262_whatever_type;
+
+typedef struct seek_h262_system_attributes_type {
+    unsigned minimum_useful_size, size;
+    unsigned char *buffer;
+    void (*abort_decoding) (void *), (*correct_underflow) (void *),
+	(*next_start_code) (void *), (*packet_data) (void *, unsigned),
+	(*seek_stream) (void *, unsigned);
+#if __ENABLE_X000001BA___HACK_1__
+    void (*x000001ba___hack_1) (struct seek_h262_x000001ba___type *);
+#endif				/* __ENABLE_X000001BA___HACK_1__ */
+#if __ENABLE_X000001BB___HACK_1__
+    void (*x000001bb___hack_1) (struct seek_h262_x000001bb___type *);
+#endif				/* __ENABLE_X000001BB___HACK_1__ */
+#if __ENABLE_X000001BB___HACK_2__
+    void (*x000001bb___hack_2) (struct seek_h262_x000001bb___type *);
+#endif				/* __ENABLE_X000001BB___HACK_2__ */
+#if __ENABLE_X000001BC___HACK_1__
+    void (*x000001bc___hack_1) (struct seek_h262_x000001bc___type *);
+#endif				/* __ENABLE_X000001BC___HACK_1__ */
+#if __ENABLE_X000001BC___HACK_2__
+    void (*x000001bc___hack_2) (struct seek_h262_x000001bc___type *);
+#endif				/* __ENABLE_X000001BC___HACK_2__ */
+#if __ENABLE_X000001BC___HACK_3__
+    void (*x000001bc___hack_3) (struct seek_h262_x000001bc___type *);
+#endif				/* __ENABLE_X000001BC___HACK_3__ */
+#if __ENABLE_X000001BC___HACK_4__
+    void (*x000001bc___hack_4) (struct seek_h262_x000001bc___type *);
+#endif				/* __ENABLE_X000001BC___HACK_4__ */
+#if __ENABLE_X000001FF___HACK_0__
+    void (*x000001ff___hack_0) (void *);
+#endif				/* __ENABLE_X000001FF___HACK_0__ */
+#if __ENABLE_X000001FF___HACK_1__
+    void (*x000001ff___hack_1) (struct seek_h262_x000001ff___type *);
+#endif				/* __ENABLE_X000001FF___HACK_1__ */
+#if __ENABLE_X000001FF___HACK_2__
+    void (*x000001ff___hack_2) (struct seek_h262_x000001ff___type *);
+#endif				/* __ENABLE_X000001FF___HACK_2__ */
+#if __ENABLE_X000001S1___HACK_3__
+    void (*x000001s1___hack_3) (struct seek_h262_x000001s1___type *);
+#endif				/* __ENABLE_X000001S1___HACK_3__ */
+#if __ENABLE_X000001S1___HACK_4__
+    void (*x000001s1___hack_4) (struct seek_h262_x000001s1___type *);
+#endif				/* __ENABLE_X000001S1___HACK_4__ */
+#if __ENABLE_X000001S1___HACK_5__
+    void (*x000001s1___hack_5) (struct seek_h262_x000001s1___type *);
+#endif				/* __ENABLE_X000001S1___HACK_5__ */
+#if __ENABLE_X000001S1___HACK_6__
+    void (*x000001s1___hack_6) (struct seek_h262_x000001s1___type *);
+#endif				/* __ENABLE_X000001S1___HACK_6__ */
+#if __ENABLE_X000001S1___HACK_7__
+    void (*x000001s1___hack_7) (struct seek_h262_x000001s1___type *);
+#endif				/* __ENABLE_X000001S1___HACK_7__ */
+#if __ENABLE_X000001S1___HACK_8__
+    void (*x000001s1___hack_8) (struct seek_h262_x000001s1___type *);
+#endif				/* __ENABLE_X000001S1___HACK_8__ */
+#if __ENABLE_X000001S1___HACK_9__
+    void (*x000001s1___hack_9) (struct seek_h262_x000001s1___type *);
+#endif				/* __ENABLE_X000001S1___HACK_9__ */
+} seek_h262_system_attributes_type;
+
+typedef struct seek_h262_time_code_semantics_type {
+    unsigned drop_frame_flag, time_code_hours, time_code_minutes,
+	time_code_pictures, time_code_seconds;
+} seek_h262_time_code_semantics_type;
+
+typedef struct seek_h262_video_attributes_type {
+#if __Berkeley_FUCK_UP__ == 1
+    int Berkeley_fuck_up;
+#endif				/* __Berkeley_FUCK_UP__ == 1 */
+    unsigned color_space, minimum_useful_size, size;
+    unsigned char *buffer;
+    void (*abort_decoding) (void *),
+	(*alloc_storage) (void *, unsigned char **, unsigned, unsigned),
+	(*correct_underflow) (void *),
+	(*do_release) (void *, struct seek_h262_release_type *),
+	(*idct_add_block) (struct seek_h262_block_type *, unsigned, unsigned,
+			   unsigned),
+	(*idct_set_block) (struct seek_h262_block_type *, unsigned, unsigned,
+			   unsigned), (*neXt_start_code) (void *),
+	(*next_start_code) (void *);
+#if __ENABLE_X00000100___HACK_0__
+    void (*x00000100___hack_0) (void *);
+#endif				/* __ENABLE_X00000100___HACK_0__ */
+#if __ENABLE_X00000100___HACK_1__
+    void (*x00000100___hack_1) (struct seek_h262_x00000100___type *);
+#endif				/* __ENABLE_X00000100___HACK_1__ */
+#if __ENABLE_X00000100___HACK_2__
+    void (*x00000100___hack_2) (struct seek_h262_x00000100___type *);
+#endif				/* __ENABLE_X00000100___HACK_2__ */
+#if __ENABLE_X000001AF___HACK_0__
+    void (*x000001af___hack_0) (void *);
+#endif				/* __ENABLE_X000001AF___HACK_0__ */
+#if __ENABLE_X000001AF___HACK_3__
+    void (*x000001af___hack_3) (struct seek_h262_x000001af___type *);
+#endif				/* __ENABLE_X000001AF___HACK_3__ */
+#if __ENABLE_X000001AF___HACK_x__
+    void (*x000001af___hack_X) (void *);
+#endif				/* __ENABLE_X000001AF___HACK_x__ */
+#if __ENABLE_X000001B2___HACK_0__
+    void (*x000001b2___hack_0) (void *);
+#endif				/* __ENABLE_X000001B2___HACK_0__ */
+#if __ENABLE_X000001B3___HACK_0__
+    void (*x000001b3___hack_0) (void *);
+#endif				/* __ENABLE_X000001B3___HACK_0__ */
+#if __ENABLE_X000001B3___HACK_1__
+    void (*x000001b3___hack_1) (struct seek_h262_x000001b3___type *);
+#endif				/* __ENABLE_X000001B3___HACK_1__ */
+#if __ENABLE_X000001B5___HACK_0__
+    void (*x000001b5___hack_0) (void *);
+#endif				/* __ENABLE_X000001B5___HACK_0__ */
+#if __ENABLE_X000001B5_1_HACK_0__
+    void (*x000001b5_1_hack_0) (void *);
+#endif				/* __ENABLE_X000001B5_1_HACK_0__ */
+#if __ENABLE_X000001B5_1_HACK_1__
+    void (*x000001b5_1_hack_1) (struct seek_h262_x000001b5_1_type *);
+#endif				/* __ENABLE_X000001B5_1_HACK_1__ */
+#if __ENABLE_X000001B5_1_HACK_2__
+    void (*x000001b5_1_hack_2) (struct seek_h262_x000001b5_3_type *);
+#endif				/* __ENABLE_X000001B5_1_HACK_2__ */
+#if __ENABLE_X000001B5_2_HACK_0__
+    void (*x000001b5_2_hack_0) (void *);
+#endif				/* __ENABLE_X000001B5_2_HACK_0__ */
+#if __ENABLE_X000001B5_2_HACK_1__
+    void (*x000001b5_2_hack_1) (struct seek_h262_x000001b5_2_type *);
+#endif				/* __ENABLE_X000001B5_2_HACK_1__ */
+#if __ENABLE_X000001B5_3_HACK_0__
+    void (*x000001b5_3_hack_0) (void *);
+#endif				/* __ENABLE_X000001B5_3_HACK_0__ */
+#if __ENABLE_X000001B5_3_HACK_1__
+    void (*x000001b5_3_hack_1) (struct seek_h262_x000001b5_3_type *);
+#endif				/* __ENABLE_X000001B5_3_HACK_1__ */
+#if __ENABLE_X000001B5_5_HACK_0__
+    void (*x000001b5_5_hack_0) (void *);
+#endif				/* __ENABLE_X000001B5_5_HACK_0__ */
+#if __ENABLE_X000001B5_5_HACK_1__
+    void (*x000001b5_5_hack_1) (struct seek_h262_x000001b5_5_type *);
+#endif				/* __ENABLE_X000001B5_5_HACK_1__ */
+#if __ENABLE_X000001B5_7_HACK_0__
+    void (*x000001b5_7_hack_0) (void *);
+#endif				/* __ENABLE_X000001B5_7_HACK_0__ */
+#if __ENABLE_X000001B5_7_HACK_1__
+    void (*x000001b5_7_hack_1) (struct seek_h262_x000001b5_7_type *);
+#endif				/* __ENABLE_X000001B5_7_HACK_1__ */
+#if __ENABLE_X000001B5_8_HACK_0__
+    void (*x000001b5_8_hack_0) (void *);
+#endif				/* __ENABLE_X000001B5_8_HACK_0__ */
+#if __ENABLE_X000001B5_8_HACK_1__
+    void (*x000001b5_8_hack_1) (struct seek_h262_x000001b5_8_type *);
+#endif				/* __ENABLE_X000001B5_8_HACK_1__ */
+#if __ENABLE_X000001B5_9_HACK_0__
+    void (*x000001b5_9_hack_0) (void *);
+#endif				/* __ENABLE_X000001B5_9_HACK_0__ */
+#if __ENABLE_X000001B5_9_HACK_1__
+    void (*x000001b5_9_hack_1) (struct seek_h262_x000001b5_9_type *);
+#endif				/* __ENABLE_X000001B5_9_HACK_1__ */
+#if __ENABLE_X000001B5_A_HACK_0__
+    void (*x000001b5_a_hack_0) (void *);
+#endif				/* __ENABLE_X000001B5_A_HACK_0__ */
+#if __ENABLE_X000001B5_A_HACK_1__
+    void (*x000001b5_a_hack_1) (struct seek_h262_x000001b5_a_type *);
+#endif				/* __ENABLE_X000001B5_A_HACK_1__ */
+#if __ENABLE_X000001B8___HACK_0__
+    void (*x000001b8___hack_0) (void *);
+#endif				/* __ENABLE_X000001B8___HACK_0__ */
+} seek_h262_video_attributes_type;
+
+typedef void (*seek_h262_constructOr_type)
+ (unsigned char *, unsigned char *, unsigned char *, unsigned);
+
+typedef void (*seek_h262_constructor_type)
+ (unsigned char *, unsigned char *, unsigned);
+
+typedef struct seek_h262_video_motion_attributes_type {
+    seek_h262_constructOr_type *block_1_0__, *block_1_1__, *block_1_2__,
+	*block_1_3__, *block_1_6__;
+#if __Berkeley_FUCK_UP__ == 1
+    seek_h262_constructOr_type *block_1_0_1, *block_1_1_1, *block_1_2_1,
+	*block_1_3_1, *block_1_6_1;
+#endif				/* __Berkeley_FUCK_UP__ == 1 */
+    seek_h262_constructor_type *block_0_0__, *block_0_1__, *block_0_2__,
+	*block_0_3__, *block_0_6__;
+#if __Berkeley_FUCK_UP__ == 1
+    seek_h262_constructor_type *block_0_0_1, *block_0_1_1, *block_0_2_1,
+	*block_0_3_1, *block_0_6_1;
+#endif				/* __Berkeley_FUCK_UP__ == 1 */
+} seek_h262_video_motion_attributes_type;
+
+typedef void *seek_h262_stream_type;
+
+typedef void *seek_h262_system_type;
+
+typedef void *seek_h262_video_type;
+
+#define __seek_h262_MPEG2_program_stream_defined__ \
+					1
+
+/*
+ * seek_h262_MPEG2_program_stream function decodes the MPEG_program_stream()
+ * associated with the system object from the first pack_start_code start code
+ * to the first MPEG_program_end_code start code.
+ */
+extern void seek_h262_MPEG2_program_stream(seek_h262_system_type system);
+
+#define __seek_h262_PES_packet_defined__ \
+					1
+
+/*
+ * seek_h262_PES_packet function decodes a PES_packet() from just after its
+ * packet start code.
+ */
+extern void seek_h262_PES_packet(seek_h262_system_type system);
+
+#define __seek_h262_artificial_pack_header_defined__ \
+					1
+
+/*
+ * seek_h262_artificial_pack_header function decodes the iso11172_stream()
+ * associated with the system object from just after a pack_start_code start
+ * code to the next system start code.  This last system start code will be
+ * stored in system->startcode.
+ */
+extern void seek_h262_artificial_pack_header(seek_h262_system_type system);
+
+#define __seek_h262_aspect_ratio_information_defined__ \
+					1
+
+/*
+ * seek_h262_aspect_ratio_information function converts an
+ * aspect_ratio_information into a display aspect ratio or into sample aspect
+ * ratio.  If reply is set to SEEK_H262_IS_DAR after
+ * seek_h262_aspect_ratio_information call the intended displayed height
+ * displayed width ratio is to be computed as:
+ *     ratio = (double) numerator_return / denominator_return;
+ * If reply is set to SEEK_H262_IS_SAR after seek_h262_aspect_ratio_information
+ * call the intended pixel height pixel width ratio is to be computed as:
+ *     ratio = (double) numerator_return / denominator_return;
+ * code should be less than 16 and the returned reply value should be compared
+ * with SEEK_H262_FORBIDDEN and SEEK_H262_RESERVED as it may have one of these
+ * values after conversion.
+ * It is to be used for ISO/IEC 13818-2 video streams only.
+ */
+extern void seek_h262_aspect_ratio_information
+    (unsigned code, unsigned *reply, unsigned *numerator_return,
+     unsigned *denominator_return);
+
+#define __seek_h262_colour_primaries_reference_defined__ \
+					1
+
+/*
+ * seek_h262_colour_primaries_reference sets *colour_primaries_reference to a
+ * string describing the colour primaries reference associated with the
+ * colour_primaries code.
+ */
+extern void seek_h262_colour_primaries_reference
+    (unsigned colour_primaries, char **colour_primaries_reference);
+
+#define __seek_h262_do_release_defined__ \
+					1
+
+/*
+ * seek_h262_do_release function forces the video object to release the
+ * unreleased decoded picture (if any) through the user supplied do_release
+ * method.  It can be called any number of times, but not until the first
+ * sequence_header() was decoded (and its correspondent sequence_extension()
+ * for ISO/IEC 13818-2 video streams).  It should not be called by any of the
+ * user supplied video decoder methods, directly or indirectly.
+ */
+extern void seek_h262_do_release(seek_h262_video_type video);
+
+#define __seek_h262_frame_rate_code_to_frame_rate_value_defined__ \
+					1
+
+/*
+ * seek_h262_frame_rate_code_to_frame_rate_value converts a frame_rate_code to
+ * a frame rate value which is to be computed with the following formulae
+ *     frame_rate_value = (double) numerator_return / denominator_return;
+ * code should be less than 16 and the returned numerator_return value should
+ * be compared with SEEK_H262_FORBIDDEN and SEEK_H262_RESERVED as it may have
+ * one of these values after conversion.
+ */
+extern void seek_h262_frame_rate_code_to_frame_rate_value
+    (unsigned code, unsigned *numerator_return, unsigned *denominator_return);
+
+#define __seek_h262_get_11172_video_attributes_defined__ \
+					1
+
+/*
+ * seek_h262_get_11172_video_attributes function returns some of the
+ * ISO/IEC 11172-2 video streams decoder attributes of the video object
+ * specified by mask in attributes.  mask is the bitwise inclusive OR of zero
+ * or more of 11172 video attribute mask bits.  It has no effect if the video
+ * object is not set for an ISO/IEC 11172-2 video stream decoding, in other
+ * words not until an ISO/IEC 11172-2 sequence_header() had been parsed.
+ */
+extern void seek_h262_get_11172_video_attributes
+    (seek_h262_video_type video,
+     struct seek_h262_11172_video_attributes_type *attributes, unsigned mask);
+
+#define __seek_h262_get_13818_video_attributes_defined__ \
+					1
+
+/*
+ * seek_h262_get_13818_video_attributes function returns some of the
+ * ISO/IEC 13818-2 video streams decoder attributes of the video object
+ * specified by mask in attributes.  mask is the bitwise inclusive OR of zero
+ * or more of 13818 video attribute mask bits.  It has no effect if the video
+ * object is set for an ISO/IEC 11172-2 video stream decoding, in other words
+ * if an ISO/IEC 11172-2 sequence_header() had been parsed.
+ */
+extern void seek_h262_get_13818_video_attributes
+    (seek_h262_video_type video,
+     struct seek_h262_13818_video_attributes_type *attributes, unsigned mask);
+
+#define __seek_h262_get_aspect_ratio_information_defined__ \
+					1
+
+/*
+ * seek_h262_get_aspect_ratio_information function stores the display aspect
+ * ratio or the sample aspect ratio of the video_sequence() associated with the
+ * video object.  If reply is set to SEEK_H262_IS_DAR after
+ * seek_h262_get_aspect_ratio_information call the intended displayed height
+ * displayed width ratio is to be computed as:
+ *     ratio = (double) numerator_return / denominator_return;
+ * If reply is set to SEEK_H262_IS_SAR after
+ * seek_h262_get_aspect_ratio_information call the intended pixel height pixel
+ * width ratio is to be computed as:
+ *     ratio = (double) numerator_return / denominator_return;
+ * The returned reply value should be compared with SEEK_H262_FORBIDDEN and
+ * SEEK_H262_RESERVED as it may have one of these values after
+ * seek_h262_get_aspect_ratio_information call.
+ * It is to be used for ISO/IEC 13818-2 video streams only.
+ */
+extern void seek_h262_get_aspect_ratio_information
+    (seek_h262_video_type video, unsigned *reply, unsigned *numerator_return,
+     unsigned *denominator_return);
+
+#define __seek_h262_get_chroma_format_defined__ \
+					1
+
+/*
+ * seek_h262_get_chroma_format function stores the chroma format of the
+ * video_sequence() associated with the video object in chroma_format (always
+ * SEEK_H262_H2V2 for ISO/IEC-11172 video streams, one of SEEK_H262_H1V1,
+ * SEEK_H262_H2V1 and SEEK_H262_H2V2 for ISO/IEC-13818 video streams).
+ */
+extern void seek_h262_get_chroma_format
+    (seek_h262_video_type video, unsigned *chroma_format);
+
+#define __seek_h262_get_colorspace_defined__ \
+					1
+
+/*
+ * seek_h262_get_colorspace function returns the color space attribute of the
+ * video object in color_space.
+ */
+extern void seek_h262_get_colorspace
+    (seek_h262_video_type video, unsigned *color_space);
+
+#define __seek_h262_get_do_release_defined__ \
+					1
+
+/*
+ * seek_h262_get_do_release function returns the do_release method of the
+ * video object in do_release.
+ */
+extern void seek_h262_get_do_release
+    (seek_h262_video_type video,
+     void (**do_release) (void *, struct seek_h262_release_type *));
+
+#define __seek_h262_get_frame_rate_defined__ \
+					1
+
+/*
+ * seek_h262_get_frame_rate function stores the fractional representation of
+ * the frame rate of the video_sequence() associated with the video object in
+ * numerator_return and denominator_return.  The real representation of the
+ * frame rate is to be computed with the following formulae:
+ *     frame_rate = (double) numerator_return / denominator_return;
+ * The returned numerator_return value should be compared with
+ * SEEK_H262_FORBIDDEN and SEEK_H262_RESERVED as it may have one of these
+ * values after seek_h262_get_frame_rate call.
+ */
+extern void seek_h262_get_frame_rate
+    (seek_h262_video_type video, unsigned *numerator_return,
+     unsigned *denominator_return);
+
+#define __seek_h262_get_future_release_defined__ \
+					1
+
+/*
+ * seek_h262_get_future_release function stores the address of the future
+ * release structure from the video object in release_return.  This structure
+ * holds the pointers to the buffers in which the picture already decoded but
+ * not yet released is stored.
+ */
+extern void seek_h262_get_future_release
+    (seek_h262_video_type video,
+     struct seek_h262_release_type **release_return);
+
+#define __seek_h262_get_horizontal_size_defined__ \
+					1
+
+/*
+ * seek_h262_get_horizontal_size function stores the coded horizontal size of
+ * the video_sequence() associated with the video object in horizontal_size.
+ */
+extern void seek_h262_get_horizontal_size
+    (seek_h262_video_type video, unsigned *horizontal_size);
+
+#define __seek_h262_get_inverse_scans_defined__ \
+					1
+
+/*
+ * seek_h262_get_inverse_scans function stores the inverse scan matrices for
+ * the video object into inverse_scan_0 (default inverse scan matrix) and
+ * inverse_scan_1 (alternate inverse scan matrix).  The actual inverse scan
+ * information is to be found in the least significant eight bits of the
+ * inverse_scan_0 and inverse_scan_1 buffers, which if not null should point
+ * to memory segments that can hold at least 64 unsigneds.
+ */
+extern void seek_h262_get_inverse_scans
+    (seek_h262_video_type video, unsigned *inverse_scan_0,
+     unsigned *inverse_scan_1);
+
+#define __seek_h262_get_macroblock_defined__ \
+					1
+
+/*
+ * seek_h262_get_macroblock function stores the address of the pointer variable
+ * used by the macroblock handling video decoder methods to access the decoded
+ * macroblock.
+ */
+extern void seek_h262_get_macroblock
+    (seek_h262_video_type video, void ***macroblock_address_return);
+
+#define __seek_h262_get_past_release_defined__ \
+					1
+
+/*
+ * seek_h262_get_past_release function stores the address of the past release
+ * structure from the video object in release_return.  This structure holds the
+ * pointers to the buffers in which the picture already decoded and released is
+ * stored.
+ */
+extern void seek_h262_get_past_release
+    (seek_h262_video_type video,
+     struct seek_h262_release_type **release_return);
+
+#define __seek_h262_get_pel_aspect_ratio_defined__ \
+					1
+
+/*
+ * seek_h262_get_pel_aspect_ratio function stores the fractional representation
+ * of the pixel aspect ratio of the video_sequence() associated with the
+ * video object in numerator_return and denominator_return.  The real
+ * representation of the pixel aspect ratio is to be computed with the
+ * following formulae:
+ *     pixel_aspect_ratio = (double) numerator_return / denominator_return;
+ * The returned numerator_return value should be compared with
+ * SEEK_H262_FORBIDDEN and SEEK_H262_RESERVED as it may have one of these
+ * values after seek_h262_get_pel_aspect_ratio call.
+ * It is to be used for ISO/IEC 11172-2 video streams only.
+ */
+extern void seek_h262_get_pel_aspect_ratio
+    (seek_h262_video_type video, unsigned *numerator_return,
+     unsigned *denominator_return);
+
+#define __seek_h262_get_picture_coding_type_defined__ \
+					1
+
+/*
+ * seek_h262_get_picture_coding_type stores the picture_coding_type field from
+ * the last decoded picture_header() in picture_coding_type.
+ */
+extern void seek_h262_get_picture_coding_type
+    (seek_h262_video_type video, unsigned *picture_coding_type);
+
+#define __seek_h262_get_release_defined__ \
+					1
+
+/*
+ * seek_h262_get_release function stores the address of the current release
+ * structure from the video object in release_return.  This structure holds the
+ * pointers to the buffers in which the picture to be decoded will be stored.
+ */
+extern void seek_h262_get_release
+    (seek_h262_video_type video,
+     struct seek_h262_release_type **release_return);
+
+#define __seek_h262_get_releases_defined__ \
+					1
+
+/*
+ * seek_h262_get_releases stores the addresses of the past, future and current
+ * releases in this order in releases_return.  This structures hold the
+ * pointers to the buffers in which the last three decoded pictures (including
+ * the current one) are stored.
+ */
+extern void seek_h262_get_releases
+    (seek_h262_video_type video,
+     struct seek_h262_release_type **releases_return);
+
+#define __seek_h262_get_slices_colorspace_defined__ \
+					1
+
+/*
+ * seek_h262_get_slices_colorspace function returns the color space attribute
+ * of the video object in color_space.
+ */
+extern void seek_h262_get_slices_colorspace
+    (seek_h262_video_type video, unsigned *color_space);
+
+#define __seek_h262_get_system_attributes_defined__ \
+					1
+
+/*
+ * seek_h262_get_system_attributes function returns the attributes of the
+ * system object specified by mask in attributes.  mask is the bitwise
+ * inclusive OR of zero or more of system attribute mask bits.
+ */
+extern void seek_h262_get_system_attributes
+    (seek_h262_system_type system,
+     struct seek_h262_system_attributes_type *attributes, unsigned mask);
+
+#define __seek_h262_get_vertical_size_defined__ \
+					1
+
+/*
+ * seek_h262_get_vertical_size function stores the coded vertical size of
+ * the video_sequence() associated with the video object in vertical_size.
+ */
+extern void seek_h262_get_vertical_size
+    (seek_h262_video_type video, unsigned *vertical_size);
+
+#define __seek_h262_get_video_attributes_defined__ \
+					1
+
+/*
+ * seek_h262_get_video_attributes function returns the attributes of the video
+ * object specified by mask and extra_mask in attributes.  mask is the bitwise
+ * inclusive OR of zero or more of video attribute mask bits.  extra_mask is
+ * the bitwise inclusive OR of zero or more of extra video attribute mask bits.
+ */
+extern void seek_h262_get_video_attributes
+    (seek_h262_video_type video,
+     struct seek_h262_video_attributes_type *attributes, unsigned mask,
+     unsigned extra_mask);
+
+#define __seek_h262_get_video_motion_attributes_defined__ \
+					1
+
+/*
+ * seek_h262_get_video_motion_attributes function returns the motion attributes
+ * of the video object specified by mask in attributes.  mask is the bitwise
+ * inclusive OR of zero or more of video motion attribute mask bits.
+ */
+extern void seek_h262_get_video_motion_attributes
+    (seek_h262_video_type video,
+     struct seek_h262_video_motion_attributes_type *attributes, unsigned mask);
+
+#define __seek_h262_init_tables_defined__ \
+					1
+
+/*
+ * seek_h262_init_tables function initializes the tables needed to decode a
+ * ISO/IEC 11172-2 or ISO/IEC 13818-2 video stream.
+ */
+extern void seek_h262_init_tables(void);
+
+#define __seek_h262_inverse_matrix_coefficients_defined__ \
+					1
+
+/*
+ * seek_h262_inverse_matrix_coefficients sets matrix_coefficients_out to the
+ * coefficients describing the YCbCr to RGB conversion matrix associated with
+ * the matrix_coefficients code.
+ */
+extern void seek_h262_inverse_matrix_coefficients
+    (unsigned matrix_coefficients, double *matrix_coefficients_out);
+
+#define __seek_h262_iso11172_stream_defined__ \
+					1
+
+/*
+ * seek_h262_iso11172_stream function decodes the iso11172_stream() associated
+ * with the system object from the first pack_start_code start code to the
+ * first iso_end_code start code.
+ */
+extern void seek_h262_iso11172_stream(seek_h262_system_type system);
+
+#define __seek_h262_matrix_coefficients_defined__ \
+					1
+
+/*
+ * seek_h262_matrix_coefficients sets *matrix_coefficients_out to an array
+ * containing the matrix coefficients associated with the matrix_coefficients
+ * code.  The array is multiplied by 10000.
+ */
+extern void seek_h262_matrix_coefficients
+    (unsigned matrix_coefficients, const int **matrix_coefficients_out);
+
+#define __seek_h262_matrix_coefficients_index_defined__ \
+					1
+
+/*
+ * seek_h262_matrix_coefficients_index sets *matrix_coefficients_index to the
+ * index of the matrix associated with the matrix_coefficients code.
+ */
+extern void seek_h262_matrix_coefficients_index
+    (unsigned matrix_coefficients, unsigned *matrix_coefficients_index);
+
+#define __seek_h262_matrix_coefficients_reference_defined__ \
+					1
+
+/*
+ * seek_h262_matrix_coefficients_reference sets *matrix_coefficients_reference
+ * to a string describing the matrix coefficients reference associated with the
+ * matrix_coefficients code.
+ */
+extern void seek_h262_matrix_coefficients_reference
+    (unsigned matrix_coefficients, char **matrix_coefficients_reference);
+
+#define __seek_h262_neXt_start_code_defined__ \
+					1
+
+/*
+ * seek_h262_neXt_start_code function decodes the next start code from the
+ * bitstream associated with the whatever object, which may be either of type
+ * seek_h262_system_type either of type seek_h262_video_type.  The start_code
+ * attribute of its argument must be set to the number of already read zero
+ * bytes before its call and will be set to the decoded start code after its
+ * call.
+ */
+extern void seek_h262_neXt_start_code
+    (struct seek_h262_whatever_type *whatever);
+
+#define __seek_h262_next_start_code_defined__ \
+					1
+
+/*
+ * seek_h262_next_start_code function decodes the next start code from the
+ * bitstream associated with the whatever object, which may be either of type
+ * seek_h262_system_type either of type seek_h262_video_type.  The decoded
+ * start code will be stored in the start_code attribute of its argument.
+ */
+extern void seek_h262_next_start_code
+    (struct seek_h262_whatever_type *whatever);
+
+#define __seek_h262_next_x00000100_defined__ \
+					1
+
+/*
+ * seek_h262_next_x00000100 function decodes the video_sequence() associated
+ * with the video object from the first sequence_header_code start code to the
+ * first picture_start_code start code.  This last video start code will be
+ * stored in video->start_code.
+ */
+extern void seek_h262_next_x00000100(seek_h262_video_type video);
+
+#define __seek_h262_next_11172_x00000100_defined__ \
+					1
+
+/*
+ * seek_h262_next_11172_x00000100 function decodes the ISO/IEC 11172-2 video
+ * stream associated with the video object from just after a picture_start_code
+ * start code to the next picture_start_code start code.  This last video start
+ * code will be stored in video->start_code.
+ */
+extern void seek_h262_next_11172_x00000100(seek_h262_video_type video);
+
+#define __seek_h262_next_13818_x00000100_defined__ \
+					1
+
+/*
+ * seek_h262_next_13818_x00000100 function decodes the ISO/IEC 13818-2 video
+ * stream associated with the video object from just after a picture_start_code
+ * start code to the first met picture_start_code start code if the
+ * picture_structure of the picture to be decoded is Frame_picture, else to the
+ * second met picture_start_code start code.  This last video start code will
+ * be stored in video->start_code.
+ */
+extern void seek_h262_next_13818_x00000100(seek_h262_video_type video);
+
+#define __seek_h262_noisy_PES_packet_defined__ \
+					1
+
+/*
+ * seek_h262_noisy_PES_packet function decodes a PES_packet() from just after
+ * its packet start code.
+ */
+extern void seek_h262_noisy_PES_packet(seek_h262_system_type system);
+
+#define __seek_h262_pack_header_defined__ \
+					1
+
+/*
+ * seek_h262_pack_header function decodes the MPEG_program_stream() associated
+ * with the system object from just after a pack_start_code start code to the
+ * next system start code.  This last system start code will be stored in
+ * system->start_code.
+ */
+extern void seek_h262_pack_header(seek_h262_system_type system);
+
+#define __seek_h262_packet_defined__	1
+
+/*
+ * seek_h262_packet function decodes a packet() from just after its
+ * packet start code.
+ */
+extern void seek_h262_packet(seek_h262_system_type system);
+
+#define __seek_h262_pel_aspect_ratio_defined__ \
+					1
+
+/*
+ * seek_h262_pel_aspect_ratio function converts a pel_aspect_ratio into a pixel
+ * aspect ratio which is to be computed with the following formulae
+ *     pixel_aspect_ratio = (double) numerator_return / denominator_return;
+ * code should be less than 16 and the returned numerator_return value should
+ * be compared with SEEK_H262_FORBIDDEN and SEEK_H262_RESERVED as it may have
+ * one of these values after conversion.  It is to be used for ISO/IEC 11172-2
+ * video streams only.
+ */
+extern void seek_h262_pel_aspect_ratio
+    (unsigned code, unsigned *numerator_return, unsigned *denominator_return);
+
+#define __seek_h262_picture_coding_type_description_defined__ \
+					1
+
+/*
+ * seek_h262_picture_coding_type_description function sets the pointer pointed
+ * by description to a string describing the picture coding type associated
+ * with the picture_coding_type code.
+ */
+extern void seek_h262_picture_coding_type_description
+    (unsigned picture_coding_type, char **description);
+
+#define __seek_h262_picture_data_defined__ \
+					1
+
+/*
+ * seek_h262_picture_data function decodes the video stream associated with the
+ * video object from just after a slice_start_code start code to the next non
+ * slice_start_code video start code.  This last video start code will be
+ * stored in video->start_code.
+ */
+extern void seek_h262_picture_data(seek_h262_video_type video);
+
+#define __seek_h262_profile_and_level_indication_defined__ \
+					1
+
+/*
+ * seek_h262_profile_and_level_indication function sets the pointers pointed by
+ * profile_identification and level_identification to some strings describing
+ * the profile and level indication associated with the
+ * profile_and_level_indication code.
+ */
+extern void seek_h262_profile_and_level_indication
+    (unsigned profile_and_level_indication, char **profile_identification,
+     char **level_identification);
+
+#define __seek_h262_quant_matrix_extension_defined__ \
+					1
+
+/*
+ * seek_h262_quant_matrix_extension function decodes the ISO/IEC 13818-2 video
+ * stream associated with the video object from just after a
+ * extension_start_code start code to the next video start code.  This last
+ * video start code will be stored in video->start_code.  The
+ * extension_start_code start code must be followed in the bitstream by a
+ * QuantMatrixExtensionID extension start code identifier.
+ */
+extern void seek_h262_quant_matrix_extension(seek_h262_video_type video);
+
+#define __seek_h262_reset_inverse_scans_defined__ \
+					1
+
+/*
+ * seek_h262_reset_inverse_scans function resets the inverse scan matrices for
+ * the video object to their default values.
+ */
+extern void seek_h262_reset_inverse_scans(seek_h262_video_type video);
+
+#define __seek_h262_reset_release_defined__ \
+					1
+
+/*
+ * seek_h262_reset_release function clears the unreleased decoded picture (if
+ * any) from the video object.
+ */
+extern void seek_h262_reset_release(seek_h262_video_type video);
+
+#define __seek_h262_reset_system_defined__ \
+					1
+
+/*
+ * seek_h262_reset_system function sets some of the system object attributes to
+ * sensible values.  It must be called before any other operation on system
+ * object is performed.
+ */
+extern void seek_h262_reset_system(seek_h262_system_type system);
+
+#define __seek_h262_reset_system_attributes_defined__ \
+					1
+
+/*
+ * seek_h262_reset_system_attributes function resets the attributes specified
+ * by mask of the system object.  mask is the bitwise inclusive OR of zero or
+ * more of system attribute mask bits.
+ */
+extern void seek_h262_reset_system_attributes
+    (seek_h262_system_type system, unsigned mask);
+
+#define __seek_h262_reset_video_defined__ \
+					1
+
+/*
+ * seek_h262_reset_video function sets some of the video object attributes to
+ * sensible values.  It must be called before any other operation on video
+ * object is performed.
+ */
+extern void seek_h262_reset_video(seek_h262_video_type video);
+
+#define __seek_h262_reset_video_attributes_defined__ \
+					1
+
+/*
+ * seek_h262_reset_video_attributes function resets the attributes specified by
+ * mask and extra_mask of the video object.  mask is the bitwise inclusive OR
+ * of zero or more of video attribute mask bits.  extra_mask is the bitwise
+ * inclusive OR of zero or more of extra video attribute mask bits.
+ */
+extern void seek_h262_reset_video_attributes
+    (seek_h262_video_type video, unsigned mask, unsigned extra_mask);
+
+#define __seek_h262_reset_video_motion_attributes_defined__ \
+					1
+
+/*
+ * seek_h262_reset_video_motion_attributes function resets the motion
+ * attributes specified by mask of the video object.  mask is the bitwise
+ * inclusive OR of zero or more of video motion attribute mask bits.
+ */
+extern void seek_h262_reset_video_motion_attributes
+    (seek_h262_video_type video, unsigned mask);
+
+#define __seek_h262_seek_start_code_defined__ \
+					1
+
+/*
+ * seek_h262_seek_start_code function seeks the bitstream associated with the
+ * whatever object, which may be either of type seek_h262_system_type either of
+ * type seek_h262_video_type, for the next valid start code.  The decoded
+ * start code will be stored in the start_code attribute of its argument.
+ */
+extern void seek_h262_seek_start_code
+    (struct seek_h262_whatever_type *whatever);
+
+#define __seek_h262_set_11172_video_attributes_defined__ \
+					1
+
+/*
+ * seek_h262_set_11172_video_attributes function sets some of the
+ * ISO/IEC 11172-2 video streams decoder attributes of the video object
+ * specified by mask in attributes.  mask is the bitwise inclusive OR of zero
+ * or more of 11172 video attribute mask bits.  It has no effect if the video
+ * object is not set for an ISO/IEC 11172-2 video stream decoding, in other
+ * words not until an ISO/IEC 11172-2 sequence_header() had been parsed.
+ */
+extern void seek_h262_set_11172_video_attributes
+    (seek_h262_video_type video,
+     struct seek_h262_11172_video_attributes_type *attributes, unsigned mask);
+
+#define __seek_h262_set_13818_video_attributes_defined__ \
+					1
+
+/*
+ * seek_h262_set_13818_video_attributes function sets some of the
+ * ISO/IEC 13818-2 video streams decoder attributes of the video object
+ * specified by mask in attributes.  mask is the bitwise inclusive OR of zero
+ * or more of 13818 video attribute mask bits.  It has no effect if the video
+ * object is set for an ISO/IEC 11172-2 video stream decoding, in other words
+ * if an ISO/IEC 11172-2 sequence_header() had been parsed.
+ */
+extern void seek_h262_set_13818_video_attributes
+    (seek_h262_video_type video,
+     struct seek_h262_13818_video_attributes_type *attributes, unsigned mask);
+
+#define __seek_h262_set_colorspace_defined__ \
+					1
+
+/*
+ * seek_h262_set_colorspace function sets the color space attribute of the
+ * video object to color_space.
+ */
+extern void seek_h262_set_colorspace(seek_h262_video_type, unsigned);
+
+#define __seek_h262_set_do_release_defined__ \
+					1
+
+/*
+ * seek_h262_set_do_release function sets the do_release method of the
+ * video object to do_release.
+ */
+extern void seek_h262_set_do_release
+    (seek_h262_video_type video,
+     void (*do_release) (void *, struct seek_h262_release_type *));
+
+#define __seek_h262_set_inverse_scans_defined__ \
+					1
+
+/*
+ * seek_h262_set_inverse_scans function sets the inverse scan matrices for
+ * the video object to inverse_scan_0 (default inverse scan matrix) and
+ * inverse_scan_1 (alternate inverse scan matrix).
+ */
+extern void seek_h262_set_inverse_scans
+    (seek_h262_video_type video, unsigned *inverse_scan_0,
+     unsigned *inverse_scan_1);
+
+#define __seek_h262_set_slices_colorspace_defined__ \
+					1
+
+/*
+ * seek_h262_set_slices_colorspace function sets the video object for a slices
+ * color_space color space decoding.
+ */
+extern void seek_h262_set_slices_colorspace
+    (seek_h262_video_type video, unsigned color_space);
+
+#define __seek_h262_set_system_attributes_defined__ \
+					1
+
+/*
+ * seek_h262_set_system_attributes function sets the attributes of the system
+ * object specified by mask in attributes.  mask is the bitwise inclusive OR of
+ * zero or more of system attribute mask bits.
+ */
+extern void seek_h262_set_system_attributes
+    (seek_h262_system_type system,
+     struct seek_h262_system_attributes_type *attributes, unsigned mask);
+
+#define __seek_h262_set_video_attributes_defined__ \
+					1
+
+/*
+ * seek_h262_set_video_attributes function sets the attributes of the video
+ * object specified by mask and extra_mask in attributes.  mask is the bitwise
+ * inclusive OR of zero or more of video attribute mask bits.  extra_mask is
+ * the bitwise inclusive OR of zero or more of extra video attribute mask bits.
+ */
+extern void seek_h262_set_video_attributes
+    (seek_h262_video_type video,
+     struct seek_h262_video_attributes_type *attributes, unsigned mask,
+     unsigned extra_mask);
+
+#define __seek_h262_set_video_motion_attributes_defined__ \
+					1
+
+/*
+ * seek_h262_set_video_motion_attributes function sets the motion attributes of
+ * the video object specified by mask in attributes.  mask is the bitwise
+ * inclusive OR of zero or more of video motion attribute mask bits.
+ */
+extern void seek_h262_set_video_motion_attributes
+    (seek_h262_video_type video,
+     struct seek_h262_video_motion_attributes_type *attributes, unsigned mask);
+
+#define __seek_h262_skip_frames_defined__ \
+					1
+
+/*
+ * seek_h262_skip_frames function calls seek_h262_next_11172_x00000100 or
+ * seek_h262_next_13818_x00000100 for the video object depending whether the
+ * video object is set for an ISO/IEC 11172-2 video stream decoding as long as
+ * stop_callback (which is passed the video object as argument) returns true.
+ * flags is the bitwise inclusive OR of zero or more of skip frames mask bits.
+ * The bidirectionally_predictive_coded frames are decoded in skip_color_space
+ * color space (SEEK_H262_SKIP or SEEK_H262_none).
+ */
+extern void seek_h262_skip_frames
+    (seek_h262_video_type video, int (*stop_callback) (seek_h262_video_type),
+     unsigned flags, unsigned skip_color_space);
+
+#define __seek_h262_start_code_name_defined__ \
+					1
+
+/*
+ * seek_h262_start_code_name function sets the pointer pointed by
+ * start_code_name to the address of a null terminated string corresponding to
+ * start_code.  Only the last eight bits of start_code are considered.
+ */
+extern void seek_h262_start_code_name
+    (unsigned start_code, char **start_code_name);
+
+#define __seek_h262_subsequent_sequence_header_defined__ \
+					1
+
+/*
+ * seek_h262_subsequent_sequence_header function decodes the video_sequence()
+ * associated with the video object from just after a sequence_header_code
+ * start code to the next video start code.  This last video start code will be
+ * stored in video->start_code.  The sequence_header_code start code must not
+ * be the first, at least a sequence_header() must have been previously
+ * decoded.
+ */
+extern void seek_h262_subsequent_sequence_header(seek_h262_video_type video);
+
+#define __seek_h262_system_error_string_defined__ \
+					1
+
+/*
+ * seek_h262_system_error_string function sets the pointer pointed by
+ * error_name to a string describing the system decoding error associated with
+ * error.
+ */
+extern void seek_h262_system_error_string(unsigned error, char **error_name);
+
+#define __seek_h262_system_size_defined__ \
+					1
+
+/*
+ * seek_h262_system_size function stores the size of an object of type
+ * seek_h262_system_type in size.
+ */
+extern void seek_h262_system_size(unsigned *size);
+
+#define __seek_h262_time_code_semantics_defined__ \
+					1
+
+/*
+ * seek_h262_time_code_semantics function sets time_code_semantics to the
+ * broken-down representation of the time code time_code.
+ */
+extern void seek_h262_time_code_semantics
+    (unsigned time_code,
+     struct seek_h262_time_code_semantics_type *time_code_semantics);
+
+#define __seek_h262_transfer_characteristics_reference_defined__ \
+					1
+
+/*
+ * seek_h262_transfer_characteristics_reference function sets the pointer
+ * pointed by transfer_characteristics_reference to a string describing the
+ * transfer characteristics reference associated with the
+ * transfer_characteristics code.
+ */
+extern void seek_h262_transfer_characteristics_reference
+    (unsigned transfer_characteristics,
+     char **transfer_characteristics_reference);
+
+#define __seek_h262_version_defined__	1
+
+/*
+ * seek_h262_version function sets the pointer pointed by version to a string
+ * defining the decoder version.
+ */
+extern void seek_h262_version(const char **version);
+
+#define __seek_h262_video_error_string_defined__ \
+					1
+
+/*
+ * seek_h262_video_error_string function sets the pointer pointed by error_name
+ * to a string describing the video decoding error associated with error.
+ */
+extern void seek_h262_video_error_string(unsigned error, char **error_name);
+
+#define __seek_h262_video_format_description_defined__ \
+					1
+
+/*
+ * seek_h262_video_format_description function sets the pointer pointed by
+ * video_format_description to a string describing the video format associated
+ * with the video_format code.
+ */
+extern void seek_h262_video_format_description
+    (unsigned video_format, char **video_format_description);
+
+#define __seek_h262_video_matrix_coefficients_defined__ \
+					1
+
+/*
+ * seek_h262_video_matrix_coefficients function sets *matrix_coefficients to
+ * the code describing the RGB YCbCr conversions associated with the video
+ * object.
+ */
+extern void seek_h262_video_matrix_coefficients
+    (seek_h262_video_type video, unsigned *matrix_coefficients);
+
+#define __seek_h262_video_sequence_defined__ \
+					1
+
+/*
+ * seek_h262_video_sequence function decodes the video_sequence() associated
+ * with the video object from the first sequence_header_code start code to the
+ * first sequence_end_code start code.
+ */
+extern void seek_h262_video_sequence(seek_h262_video_type video);
+
+#define __seek_h262_video_size_defined__ \
+					1
+
+/*
+ * seek_h262_video_size function stores the size of an object of type
+ * seek_h262_video_type in size.
+ */
+extern void seek_h262_video_size(unsigned *size);
+
+#endif				/* __SEEK_H262_H__ */

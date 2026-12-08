@@ -1,0 +1,140 @@
+dnl Process this file with autoconf to produce a configure script.
+
+AC_INIT
+AC_CONFIG_SRCDIR([src/h262.c])
+AC_CONFIG_AUX_DIR(acm)
+AM_INIT_AUTOMAKE(seek-h262, 4.20210421)
+AC_CONFIG_HEADERS([config.h])
+
+dnl Checks for programs.
+AC_PROG_CC
+AC_PROG_CPP
+AC_PROG_RANLIB
+
+dnl Checks for libraries.
+
+dnl Checks for header files.
+AC_CHECK_HEADERS(features.h)
+
+HERE_GCC="$GCC"
+
+AC_ARG_ENABLE(gcc,
+	      [  --enable-gcc            enable gcc command line use
+  --disable-gcc           disable gcc command line use],
+	      [if test x"$enableval" = x"no"; then
+		   HERE_GCC="no"
+	       fi])
+
+seek_h262_data_alignment_check=yes
+
+AC_ARG_ENABLE(data-alignment,
+	      [  --enable-data-alignment enable data alignment extension use
+  --disable-data-alignment disable data alignment extension use],
+	      [if test x"$enableval" = x"no"; then
+		   seek_h262_data_alignment_check="no"
+	       fi])
+
+dnl Checks for typedefs, structures, and compiler characteristics.
+AC_CHECK_SIZEOF([long])
+AC_CHECK_SIZEOF([void *])
+AC_C_BIGENDIAN
+dnl Stolen from mpeg2dec
+AC_CANONICAL_HOST
+if test x"$HERE_GCC" = x"yes"; then
+    case "$host" in
+    i?86-* | k?-* | x86_64-*)
+	case "$host" in
+	i386-*)
+	    TRY_CFLAGS="-mcpu=i386"
+	    ;;
+	i486-*)
+	    TRY_CFLAGS="-mcpu=i486"
+	    ;;
+	i586-*)
+	    TRY_CFLAGS="-mcpu=pentium"
+	    ;;
+	i686-*)
+	    TRY_CFLAGS="-mcpu=pentiumpro"
+	    ;;
+	k6-*)
+	    TRY_CFLAGS="-mcpu=k6"
+	    ;;
+dnl	x86_64-*)
+dnl	    TRY_CFLAGS="-march=k8"
+dnl	    ;;
+	esac
+	if test x"$TRY_CFLAGS" != x; then
+	    AC_TRY_CFLAGS([$TRY_CFLAGS], [PCFLAGS="$TRY_CFLAGS"])
+	fi
+	;;
+    esac
+fi
+AC_SUBST(PCFLAGS)
+dnl Ditto
+ATTRIBUTE_ALIGNED_MAX=0
+if test x"$seek_h262_data_alignment_check" = x"yes"; then
+    SAVE_CFLAGS=$CFLAGS
+    if test x"$HERE_GCC" = xyes
+	then CFLAGS="$CFLAGS -Werror"
+    fi
+    AC_CACHE_CHECK([__attribute__ ((aligned())) support],
+		   [seek_h262_cv_aligned_max],
+		   [seek_h262_cv_aligned_max=0
+		    for seek_h262_da in 2 4 8 16 32 64; do
+			AC_TRY_COMPILE([],
+				       [static struct s {
+					    char a;
+					    char b __attribute__
+						((aligned($seek_h262_da)));
+					} S = { 0, 0 };
+					switch (1) {
+					case 0:
+					case (int) (&((struct s *) 0)->b)
+					    == $seek_h262_da:
+					    return 0;
+					}
+
+					return 1;],
+					[seek_h262_cv_aligned_max=$seek_h262_da])
+		    done])
+    if test x"$seek_h262_cv_aligned_max" != x; then
+	if test x"$seek_h262_cv_aligned_max" != x"0"; then
+	    ATTRIBUTE_ALIGNED_MAX="$seek_h262_cv_aligned_max"
+	    AC_DEFINE_UNQUOTED([ATTRIBUTE_ALIGNED_MAX],
+			       [$seek_h262_cv_aligned_max],
+			       [maximum supported data alignment])
+	fi
+    fi
+    CFLAGS=$SAVE_CFLAGS
+fi
+AC_SUBST(ATTRIBUTE_ALIGNED_MAX)
+
+dnl Checks for library functions.
+AC_CHECK_FUNCS([getopt_long], [], [AC_LIBOBJ(getopt1) AC_LIBOBJ(getopt)])
+
+AC_ARG_ENABLE(fPIC,
+	      [  --enable-fPIC		  pass fPIC option to c compiler],
+	      QCFLAGS="-fPIC")
+
+AC_SUBST(QCFLAGS)
+
+GCCDFLAGS=
+GCCLFLAGS=
+GCCOFLAGS=
+GCCWFLAGS=
+
+if test x"$HERE_GCC" = x"yes"; then
+    GCCDFLAGS="$GCCDFLAGS -g0"
+    GCCLFLAGS="$GCCLFLAGS -ansi -pedantic"
+    GCCWFLAGS="$GCCWFLAGS -Wno-sequence-point"
+    GCCOFLAGS="$GCCOFLAGS -fomit-frame-pointer -fstrength-reduce"
+fi
+
+AC_SUBST(GCCDFLAGS)
+AC_SUBST(GCCLFLAGS)
+AC_SUBST(GCCOFLAGS)
+AC_SUBST(GCCWFLAGS)
+
+AC_CONFIG_FILES([Makefile 1f4/Makefile 262/Makefile acm/Makefile dct/Makefile
+		 doc/Makefile lib/Makefile src/Makefile src/h262.h])
+AC_OUTPUT
